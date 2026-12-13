@@ -38,6 +38,9 @@
     <!-- QRious (สำหรับสร้าง QR Code คุณภาพสูงบน Canvas) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
 
+    <!-- Tesseract.js (สำหรับดึงข้อความ OCR ภาษาไทย + อังกฤษ บนเบราว์เซอร์) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -50,102 +53,137 @@
                         brand: {
                             50: '#eef2ff',
                             100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            300: '#a5b4fc',
-                            400: '#818cf8',
                             500: '#6366f1',
                             600: '#4f46e5',
                             700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
-                            950: '#1e1b4b',
                         }
+                    },
+                    screens: {
+                        'xs': '420px',
                     }
                 }
             }
-        };
+        }
     </script>
 
     <style>
-        /* Custom Scrollbar & Studio Hero Animations */
         body {
             font-family: 'Prompt', 'Inter', sans-serif;
         }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(156, 163, 175, 0.5);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(107, 114, 128, 0.8);
+        }
+        /* Drag ghost styling */
+        .sortable-ghost {
+            opacity: 0.4;
+            transform: scale(0.96);
+            border: 2px dashed #4f46e5 !important;
+        }
+        .sortable-chosen {
+            cursor: grabbing !important;
+        }
+        /* Subtle Hero Background Pattern */
         .hero-grid-bg {
-            background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-            background-size: 22px 22px;
+            background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1.5px, transparent 1.5px);
+            background-size: 26px 26px;
         }
         .dark .hero-grid-bg {
-            background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
-        }
-        @keyframes pulseLineFlow {
-            0% { stroke-dashoffset: 420; }
-            100% { stroke-dashoffset: 0; }
-        }
-        .studio-pulse-line {
-            stroke-dasharray: 120 300;
-            animation: pulseLineFlow 3.2s linear infinite;
+            background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1.5px, transparent 1.5px);
         }
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
         .animate-float {
-            animation: floatSlow 3.6s ease-in-out infinite;
+            animation: floatSlow 4s ease-in-out infinite;
         }
-        @keyframes marqueeLoop {
-            0% { transform: translateX(0%); }
+        /* Studio SVG Pulse Underline */
+        @keyframes pulseSweep {
+            0% { stroke-dashoffset: 420; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .studio-pulse-line {
+            stroke-dasharray: 140 280;
+            animation: pulseSweep 3.2s linear infinite;
+        }
+        /* Kinetic Marquee Strip */
+        @keyframes studioMarquee {
+            0% { transform: translateX(0); }
             100% { transform: translateX(-50%); }
         }
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeLoop 32s linear infinite;
+            animation: studioMarquee 32s linear infinite;
         }
         .marquee-track:hover {
             animation-play-state: paused;
         }
-        .sortable-ghost {
-            opacity: 0.4;
-            transform: scale(0.96);
+        /* Rotating Slot Fade */
+        @keyframes slotPop {
+            0% { opacity: 0; transform: translateY(8px); }
+            15% { opacity: 1; transform: translateY(0); }
+            85% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-8px); }
         }
-        .sortable-chosen {
-            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.25);
+        .slot-word-anim {
+            animation: slotPop 2.8s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 overflow-x-hidden">
 
-    <!-- Top Navigation Header -->
-    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3">
-        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
-            <!-- Brand Custom SVG Logo -->
-            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="flex items-center gap-2.5 group">
-                <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-600 via-indigo-600 to-violet-600 p-0.5 shadow-md shadow-brand-500/25 group-hover:shadow-brand-500/40 group-hover:scale-105 transition-all duration-200 shrink-0">
-                    <div class="w-full h-full rounded-[14px] bg-slate-950/15 backdrop-blur-xs flex items-center justify-center">
-                        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <!-- Back Layer Sheet -->
-                            <rect x="7" y="9" width="18" height="23" rx="4" transform="rotate(-8 7 9)" fill="white" fill-opacity="0.32"/>
-                            <!-- Main Document Sheet -->
-                            <path d="M13 8C13 6.89543 13.8954 6 15 6H24.5L31 12.5V31C31 32.1046 30.1046 33 29 33H15C13.8954 33 13 32.1046 13 31V8Z" fill="white"/>
-                            <!-- Folded Corner -->
-                            <path d="M24.5 6V11C24.5 11.8284 25.1716 12.5 26 12.5H31L24.5 6Z" fill="#c7d2fe"/>
-                            <!-- Studio Sparkle / Edit Accent -->
-                            <path d="M17.5 19.5H26.5M17.5 24H23.5" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round"/>
-                            <circle cx="28" cy="27" r="5.5" fill="#10b981" stroke="white" stroke-width="1.8"/>
-                            <path d="M28 24.8V29.2M25.8 27H30.2" stroke="white" stroke-width="1.6" stroke-linecap="round"/>
-                        </svg>
-                    </div>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-800/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 px-3 sm:px-6 py-2.5 sm:py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand Logo (Custom SVG Studio Emblem) -->
+            <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" class="group flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none">
+                <div class="relative w-9 h-9 sm:w-10 sm:h-10 shrink-0 transition-transform duration-200 group-hover:scale-105">
+                    <svg class="w-full h-full drop-shadow-md" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="logo-grad-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#4f46e5"/>
+                                <stop offset="55%" stop-color="#6366f1"/>
+                                <stop offset="100%" stop-color="#9333ea"/>
+                            </linearGradient>
+                            <linearGradient id="logo-grad-sheet" x1="20" y1="16" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#eef2ff"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Rounded App Tile -->
+                        <rect width="64" height="64" rx="18" fill="url(#logo-grad-bg)"/>
+                        <!-- Back Layered Document -->
+                        <rect x="15" y="13" width="26" height="33" rx="5" fill="#ffffff" fill-opacity="0.25"/>
+                        <!-- Front Main Document with Folded Corner -->
+                        <path d="M22 18H36.5L46 27.5V46C46 48.2091 44.2091 50 42 50H22C19.7909 50 18 48.2091 18 46V22C18 19.7909 19.7909 18 22 18Z" fill="url(#logo-grad-sheet)"/>
+                        <!-- Folded Corner Accent -->
+                        <path d="M36.5 18V25.5C36.5 26.6046 37.3954 27.5 38.5 27.5H46L36.5 18Z" fill="#c7d2fe"/>
+                        <!-- Document Content Lines -->
+                        <path d="M24 33H37M24 39H32" stroke="#4f46e5" stroke-width="2.8" stroke-linecap="round"/>
+                        <!-- Plus / Merge Badge -->
+                        <circle cx="45" cy="45" r="9.5" fill="#10b981" stroke="#4f46e5" stroke-width="2"/>
+                        <path d="M45 41.5V48.5M41.5 45H48.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+                    </svg>
                 </div>
-                <div>
+                <div class="truncate">
                     <div class="flex items-center gap-1.5">
-                        <h1 class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-tight">
-                            PDF & Image <span class="bg-gradient-to-r from-brand-600 to-violet-600 dark:from-brand-400 dark:to-violet-400 bg-clip-text text-transparent">Studio</span>
-                        </h1>
+                        <h1 class="text-sm sm:text-lg font-bold tracking-tight leading-tight truncate text-slate-900 dark:text-white">PDF & Image Studio</h1>
+                        <span class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">PRO</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
-                        รวม ตัด แต่งไฟล์เอกสารบนเบราว์เซอร์ 100%
-                    </p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">รวม ตัด สแกน ลายน้ำ & ดึงข้อความ OCR</p>
                 </div>
             </a>
 
@@ -344,8 +382,8 @@
                             <span>ครอปสแกน & ลายน้ำไทย</span>
                         </li>
                         <li class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-mobile-screen-button text-emerald-500"></i>
-                            <span>รองรับทุกอุปกรณ์</span>
+                            <i class="fa-solid fa-language text-indigo-500"></i>
+                            <span>ดึงข้อความ OCR ไทย/อังกฤษ</span>
                         </li>
                     </ul>
 
@@ -432,7 +470,7 @@
 
             </div>
 
-            <!-- Kinetic Feature Marquee Ticker Strip (แรงบันดาลใจจาก HaruShop) -->
+            <!-- Kinetic Feature Marquee Ticker Strip -->
             <div class="relative z-10 w-full border-t border-slate-200/70 dark:border-slate-800/80 bg-slate-50/80 dark:bg-slate-950/50 py-2.5 overflow-hidden select-none">
                 <div class="marquee-track flex items-center gap-8 text-xs font-medium text-slate-500 dark:text-slate-400">
                     <!-- Set 1 -->
@@ -440,6 +478,8 @@
                         <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-brand-500"></i> รวมไฟล์ PDF & รูปภาพไม่จำกัด</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-scissors text-amber-500"></i> ตัดแยกเฉพาะหน้าที่ต้องการ</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-language text-indigo-500"></i> ดึงข้อความจากภาพ & PDF (OCR ไทย/อังกฤษ)</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-crop-simple text-emerald-500"></i> ครอปตัดขอบ & โหมดสแกนขาว-ดำ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
@@ -456,6 +496,8 @@
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-scissors text-amber-500"></i> ตัดแยกเฉพาะหน้าที่ต้องการ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-language text-indigo-500"></i> ดึงข้อความจากภาพ & PDF (OCR ไทย/อังกฤษ)</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-crop-simple text-emerald-500"></i> ครอปตัดขอบ & โหมดสแกนขาว-ดำ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-stamp text-rose-500"></i> คาดลายน้ำ "สำเนาถูกต้อง" ภาษาไทย</span>
@@ -471,7 +513,7 @@
         </section>
 
         <!-- Pages Grid Container -->
-        <div id="pages-grid" class="hidden grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3.5 sm:gap-5 pb-12">
+        <div id="pages-grid" class="hidden grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5 pb-12">
             <!-- Page Cards will be injected here dynamically -->
         </div>
 
@@ -513,6 +555,9 @@
                     <h3 id="preview-filename" class="font-medium text-sm truncate">filename.pdf</h3>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button id="preview-ocr-btn" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 text-xs font-medium transition">
+                        <i class="fa-solid fa-language mr-1"></i> ดึงข้อความ (OCR)
+                    </button>
                     <button id="preview-rotate-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs font-medium transition">
                         <i class="fa-solid fa-rotate-right mr-1"></i> หมุน 90°
                     </button>
@@ -730,6 +775,74 @@
         </div>
     </div>
 
+    <!-- OCR Text Extraction Modal (ดึงข้อความภาษาไทย + อังกฤษ) -->
+    <div id="ocr-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeOcrModal(event)">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                        <i class="fa-solid fa-language text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">ดึงข้อความจากเอกสาร (OCR ไทย / อังกฤษ)</h3>
+                        <p id="ocr-page-label" class="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xs sm:max-w-md">กำลังเตรียมข้อมูล...</p>
+                    </div>
+                </div>
+                <button onclick="closeOcrModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Language Selector & Re-run Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700">
+                <div class="flex items-center gap-2 text-xs">
+                    <label for="ocr-lang-select" class="font-medium text-slate-600 dark:text-slate-300">ภาษาที่อ่าน:</label>
+                    <select id="ocr-lang-select" onchange="rerunCurrentOcr()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 font-medium focus:outline-none">
+                        <option value="tha+eng">ไทย + อังกฤษ (แนะนำ)</option>
+                        <option value="tha">ภาษาไทยล้วน</option>
+                        <option value="eng">ภาษาอังกฤษล้วน</option>
+                    </select>
+                </div>
+                <button type="button" onclick="rerunCurrentOcr()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-100 text-xs font-medium transition">
+                    <i class="fa-solid fa-arrows-rotate text-brand-600 dark:text-brand-400"></i>
+                    <span>สแกนอ่านใหม่</span>
+                </button>
+            </div>
+
+            <!-- Progress Bar (แสดงระหว่างประมวลผล) -->
+            <div id="ocr-progress-box" class="hidden my-6 p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-center">
+                <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3"></div>
+                <p id="ocr-status-text" class="text-sm font-semibold text-indigo-900 dark:text-indigo-200 mb-2">กำลังโหลดโมเดลภาษาไทยและอ่านข้อความ...</p>
+                <div class="w-full max-w-md mx-auto h-2.5 bg-indigo-200/70 dark:bg-slate-700 rounded-full overflow-hidden">
+                    <div id="ocr-progress-bar" class="h-full bg-gradient-to-r from-brand-600 to-indigo-500 transition-all duration-200" style="width: 10%"></div>
+                </div>
+                <p id="ocr-progress-pct" class="text-xs text-indigo-600 dark:text-indigo-400 font-bold mt-1.5">10%</p>
+            </div>
+
+            <!-- Extracted Text Area -->
+            <div id="ocr-result-box" class="flex-1 flex flex-col min-h-[220px]">
+                <textarea id="ocr-output-textarea" rows="10" placeholder="ข้อความที่ดึงได้จากภาพหรือ PDF จะปรากฏที่นี่ (สามารถพิมพ์แก้ไขเพิ่มเติมได้)..."
+                    class="w-full flex-1 p-3.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/80 text-sm leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+            </div>
+
+            <!-- Footer Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-slate-700">
+                <span id="ocr-char-count" class="text-xs text-slate-500 dark:text-slate-400">0 ตัวอักษร</span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadOcrTxt()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-medium transition active:scale-95">
+                        <i class="fa-solid fa-file-arrow-down text-slate-600 dark:text-slate-300"></i>
+                        <span>โหลดไฟล์ .TXT</span>
+                    </button>
+                    <button type="button" onclick="copyOcrText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>คัดลอกข้อความ</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Custom Confirm Modal (แทนการใช้ confirm() ของเบราว์เซอร์) -->
     <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
@@ -760,6 +873,7 @@
             pages: [],
             previewPageId: null,
             editingPageId: null,
+            ocrPageId: null,
             cropperInstance: null,
             editorFilter: 'none',
             watermark: {
@@ -936,7 +1050,6 @@
             const arrayBuffer = await file.arrayBuffer();
             
             // เก็บ Buffer ต้นฉบับไว้สำหรับใช้ตอน Export ด้วย pdf-lib
-            // ต้อง clone buffer เพราะ pdf.js อาจ detach buffer บางส่วน
             const bufferCopyForLib = arrayBuffer.slice(0);
             state.sourceFiles[fileId] = {
                 name: file.name,
@@ -1065,33 +1178,22 @@
                 }`;
 
                 card.innerHTML = `
-                    <!-- Top Card Controls & Touch Drag Handle -->
-                    <div class="drag-handle cursor-grab active:cursor-grabbing flex items-center justify-between px-2 py-2 border-b border-slate-100 dark:border-slate-700/70 bg-slate-50/90 dark:bg-slate-800/95">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-slate-400 dark:text-slate-500 px-0.5" title="ลากเพื่อสลับตำแหน่ง">
+                    <!-- Top Card Header: Drag Handle, Page Number & Delete Button -->
+                    <div class="drag-handle cursor-grab active:cursor-grabbing flex items-center justify-between px-3 py-2 border-b border-slate-100 dark:border-slate-700/70 bg-slate-50/90 dark:bg-slate-800/95">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="text-slate-400 dark:text-slate-500 shrink-0" title="ลากเพื่อสลับตำแหน่ง">
                                 <i class="fa-solid fa-grip-vertical text-xs"></i>
                             </span>
-                            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none py-1" onclick="event.stopPropagation()">
+                            <label class="inline-flex items-center gap-2 cursor-pointer select-none whitespace-nowrap" onclick="event.stopPropagation()">
                                 <input type="checkbox" ${page.selected ? 'checked' : ''} onchange="toggleSelectPage('${page.id}')" 
-                                    class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-600 cursor-pointer">
+                                    class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500 border-slate-300 dark:border-slate-600 cursor-pointer shrink-0">
                                 <span class="page-number-badge text-xs font-bold text-slate-700 dark:text-slate-200">หน้า ${index + 1}</span>
                             </label>
                         </div>
                         
-                        <div class="flex items-center gap-0.5 sm:gap-1" onclick="event.stopPropagation()">
-                            <button onclick="openEditorModal('${page.id}')" class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-500 hover:text-brand-600 dark:text-slate-400 flex items-center justify-center transition active:scale-90" title="ครอปตัดขอบ / โหมดสแกนเอกสาร">
-                                <i class="fa-solid fa-crop-simple text-xs"></i>
-                            </button>
-                            <button onclick="rotatePage('${page.id}')" class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition active:scale-90" title="หมุน 90 องศา">
-                                <i class="fa-solid fa-rotate-right text-xs"></i>
-                            </button>
-                            <button onclick="duplicatePage('${page.id}')" class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 flex items-center justify-center transition active:scale-90" title="ทำซ้ำหน้านี้">
-                                <i class="fa-regular fa-copy text-xs"></i>
-                            </button>
-                            <button onclick="deletePage('${page.id}')" class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 text-slate-400 hover:text-red-600 flex items-center justify-center transition active:scale-90" title="ลบหน้านี้">
-                                <i class="fa-solid fa-xmark text-sm"></i>
-                            </button>
-                        </div>
+                        <button onclick="event.stopPropagation(); deletePage('${page.id}')" class="w-7 h-7 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/40 text-slate-400 hover:text-red-600 flex items-center justify-center transition active:scale-90 shrink-0" title="ลบหน้านี้">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
                     </div>
 
                     <!-- Thumbnail Preview -->
@@ -1117,8 +1219,24 @@
                         </span>
                     </div>
 
+                    <!-- Dedicated Quick Action Bar (แยกแถบปุ่มเครื่องมือไม่ให้เบียดและล้นขอบ) -->
+                    <div class="grid grid-cols-4 gap-1 px-2 py-1.5 bg-slate-50/70 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/60" onclick="event.stopPropagation()">
+                        <button onclick="openOcrModal('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-600 hover:text-indigo-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="ดึงข้อความ (OCR ไทย/อังกฤษ)">
+                            <i class="fa-solid fa-font text-xs"></i>
+                        </button>
+                        <button onclick="openEditorModal('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-brand-50 dark:hover:bg-brand-900/40 text-slate-600 hover:text-brand-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="ครอปตัดขอบ / โหมดสแกน">
+                            <i class="fa-solid fa-crop-simple text-xs"></i>
+                        </button>
+                        <button onclick="rotatePage('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="หมุน 90 องศา">
+                            <i class="fa-solid fa-rotate-right text-xs"></i>
+                        </button>
+                        <button onclick="duplicatePage('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-slate-100 dark:hover:bg-slate-600 text-slate-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="ทำซ้ำหน้านี้">
+                            <i class="fa-regular fa-copy text-xs"></i>
+                        </button>
+                    </div>
+
                     <!-- Footer Filename -->
-                    <div class="px-2.5 py-2 text-[11px] text-slate-500 dark:text-slate-400 truncate border-t border-slate-100 dark:border-slate-700/50" title="${page.label}">
+                    <div class="px-2.5 py-1.5 text-[11px] text-slate-500 dark:text-slate-400 truncate border-t border-slate-100 dark:border-slate-700/50 bg-white dark:bg-slate-800" title="${page.label}">
                         ${page.label}
                     </div>
                 `;
@@ -1903,6 +2021,10 @@
             img.style.transform = `rotate(${page.rotation}deg)`;
 
             document.getElementById('preview-rotate-btn').onclick = () => rotatePage(pageId);
+            document.getElementById('preview-ocr-btn').onclick = () => {
+                closePreviewModal();
+                openOcrModal(pageId);
+            };
 
             const modal = document.getElementById('preview-modal');
             modal.classList.remove('hidden');
@@ -1982,10 +2104,6 @@
             }, 3200);
         }
 
-        function triggerPasteHelp() {
-            showToast('คัดลอกรูปภาพ หรือกด PrintScreen แล้วกด Ctrl + V บนหน้านี้ได้เลย!', 'info');
-        }
-
         // Theme Toggle (Light / Dark Mode)
         const themeToggleBtn = document.getElementById('theme-toggle');
         themeToggleBtn.addEventListener('click', () => {
@@ -2007,6 +2125,7 @@
                 closeEditorModal();
                 closeWatermarkModal();
                 closeQrModal();
+                closeOcrModal();
             }
         });
 
@@ -2141,12 +2260,154 @@
             showToast('เพิ่มหน้า QR Code เข้าสู่เอกสารแล้ว!', 'success');
         }
 
+        // ==========================================
+        // 6. ระบบดึงข้อความ OCR ภาษาไทย + อังกฤษ (Tesseract.js)
+        // ==========================================
+
+        async function openOcrModal(pageId) {
+            const page = state.pages.find(p => p.id === pageId);
+            if (!page) return;
+            state.ocrPageId = pageId;
+
+            document.getElementById('ocr-page-label').textContent = page.label;
+            const modal = document.getElementById('ocr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            await runOcrExtraction(pageId);
+        }
+
+        function closeOcrModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const modal = document.getElementById('ocr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.ocrPageId = null;
+        }
+
+        async function rerunCurrentOcr() {
+            if (state.ocrPageId) {
+                await runOcrExtraction(state.ocrPageId);
+            }
+        }
+
+        async function runOcrExtraction(pageId) {
+            const page = state.pages.find(p => p.id === pageId);
+            if (!page) return;
+            const source = state.sourceFiles[page.fileId];
+            const lang = document.getElementById('ocr-lang-select').value;
+
+            const progressBox = document.getElementById('ocr-progress-box');
+            const resultBox = document.getElementById('ocr-result-box');
+            const statusText = document.getElementById('ocr-status-text');
+            const progressBar = document.getElementById('ocr-progress-bar');
+            const progressPct = document.getElementById('ocr-progress-pct');
+            const textarea = document.getElementById('ocr-output-textarea');
+
+            progressBox.classList.remove('hidden');
+            resultBox.classList.add('hidden');
+            progressBar.style.width = '5%';
+            progressPct.textContent = '5%';
+            statusText.textContent = 'กำลังเตรียมภาพความละเอียดสูงสำหรับอ่านข้อความ...';
+
+            try {
+                // เตรียมภาพความละเอียดสูงเพื่อให้ OCR อ่านภาษาไทยได้แม่นยำที่สุด
+                let highResUrl = page.thumbUrl;
+                if (source.type === 'image') {
+                    highResUrl = source.dataUrl;
+                } else if (source.type === 'pdf') {
+                    const loadingTask = pdfjsLib.getDocument({ data: source.buffer.slice(0) });
+                    const pdfDoc = await loadingTask.promise;
+                    const pdfPage = await pdfDoc.getPage(page.pageIndex + 1);
+                    const viewport = pdfPage.getViewport({ scale: 2.5 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await pdfPage.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                    highResUrl = canvas.toDataURL('image/jpeg', 0.95);
+                }
+
+                if (page.rotation !== 0) {
+                    highResUrl = await rotateDataUrl(highResUrl, page.rotation);
+                }
+
+                const worker = await Tesseract.createWorker(lang, 1, {
+                    logger: (m) => {
+                        if (m.status === 'loading tesseract core' || m.status === 'loading language traineddata') {
+                            statusText.textContent = 'กำลังดาวน์โหลดชุดภาษาไทย/อังกฤษ (ครั้งแรกใช้เวลาสักครู่)...';
+                        } else if (m.status === 'recognizing text') {
+                            statusText.textContent = 'กำลังวิเคราะห์และดึงข้อความจากเอกสาร...';
+                            const pct = Math.max(10, Math.round(m.progress * 100));
+                            progressBar.style.width = pct + '%';
+                            progressPct.textContent = pct + '%';
+                        }
+                    }
+                });
+
+                const { data: { text } } = await worker.recognize(highResUrl);
+                await worker.terminate();
+
+                // จัดระเบียบช่องว่างภาษาไทยเล็กน้อย
+                const cleanedText = text.trim();
+                textarea.value = cleanedText || '(ไม่พบข้อความที่สามารถอ่านได้ในหน้านี้ ลองปรับภาพให้สว่างขึ้นด้วยโหมดสแกนขาว-ดำแล้วลองอีกครั้ง)';
+                updateOcrCharCount();
+
+                progressBox.classList.add('hidden');
+                resultBox.classList.remove('hidden');
+                showToast('ดึงข้อความเสร็จสมบูรณ์!', 'success');
+            } catch (err) {
+                console.error(err);
+                progressBox.classList.add('hidden');
+                resultBox.classList.remove('hidden');
+                textarea.value = '';
+                showToast('เกิดข้อผิดพลาดในการดึงข้อความ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต', 'error');
+            }
+        }
+
+        function updateOcrCharCount() {
+            const len = document.getElementById('ocr-output-textarea').value.length;
+            document.getElementById('ocr-char-count').textContent = `${len.toLocaleString()} ตัวอักษร`;
+        }
+
+        document.getElementById('ocr-output-textarea').addEventListener('input', updateOcrCharCount);
+
+        function copyOcrText() {
+            const textarea = document.getElementById('ocr-output-textarea');
+            if (!textarea.value.trim()) {
+                showToast('ไม่มีข้อความสำหรับคัดลอก', 'error');
+                return;
+            }
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast('คัดลอกข้อความลงคลิปบอร์ดแล้ว!', 'success');
+        }
+
+        function downloadOcrTxt() {
+            const text = document.getElementById('ocr-output-textarea').value;
+            if (!text.trim()) {
+                showToast('ไม่มีข้อความสำหรับบันทึกไฟล์', 'error');
+                return;
+            }
+            const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ข้อความเอกสาร_${timestamp}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
+            showToast('ดาวน์โหลดไฟล์ .TXT สำเร็จ!', 'success');
+        }
+
         // Hero Rotating Slot Text Animation
         const heroSlotWords = [
             'Ctrl + V วางภาพทันที',
+            'ดึงข้อความ OCR ไทย/อังกฤษ',
             'ครอปสแกน & ลายน้ำไทย',
-            'บีบอัดไฟล์เล็กส่งง่าย',
-            'ระบบออฟไลน์ปลอดภัย 100%'
+            'บีบอัดไฟล์เล็กส่งง่าย'
         ];
         let heroSlotIdx = 0;
         setInterval(() => {
