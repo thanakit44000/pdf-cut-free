@@ -32,6 +32,9 @@
     <!-- JSZip (สำหรับส่งออกรูปภาพหลายหน้าเป็นไฟล์ ZIP) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
+    <!-- QRious (สำหรับสร้าง QR Code คุณภาพสูงบน Canvas) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -44,127 +47,98 @@
                         brand: {
                             50: '#eef2ff',
                             100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
                             500: '#6366f1',
                             600: '#4f46e5',
                             700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                            950: '#1e1b4b',
                         }
                     }
                 }
             }
-        }
+        };
     </script>
 
     <style>
-        /* Custom Scrollbar & Drag Ghost Styling */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+        /* Custom Scrollbar & Studio Hero Animations */
+        body {
+            font-family: 'Prompt', 'Inter', sans-serif;
         }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(156, 163, 175, 0.5);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(156, 163, 175, 0.8);
-        }
-        .sortable-ghost {
-            opacity: 0.4;
-            transform: scale(0.95);
-        }
-        .sortable-chosen {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
-        }
-        @keyframes pulse-border {
-            0%, 100% { border-color: #6366f1; }
-            50% { border-color: #a5b4fc; }
-        }
-        .drag-active {
-            animation: pulse-border 1.5s infinite;
-            background-color: rgba(99, 102, 241, 0.08);
-        }
-        /* ปรับแต่งกรอบ Cropper.js */
-        .cropper-view-box, .cropper-face {
-            border-radius: 4px;
-        }
-        /* ป้องกันการล้นแนวนอนและปรับการสัมผัสบนอุปกรณ์พกพา */
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .drag-handle {
-            touch-action: none;
-        }
-        /* Hero Subtle Grid & Glow Effects */
         .hero-grid-bg {
             background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-size: 22px 22px;
         }
         .dark .hero-grid-bg {
-            background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+            background-image: radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px);
         }
-        @keyframes float-slow {
+        @keyframes pulseLineFlow {
+            0% { stroke-dashoffset: 420; }
+            100% { stroke-dashoffset: 0; }
+        }
+        .studio-pulse-line {
+            stroke-dasharray: 120 300;
+            animation: pulseLineFlow 3.2s linear infinite;
+        }
+        @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-6px); }
         }
         .animate-float {
-            animation: float-slow 5s ease-in-out infinite;
+            animation: floatSlow 3.6s ease-in-out infinite;
         }
-        /* Studio Hero Pulse Line & Kinetic Marquee */
-        @keyframes pulse-dash {
-            0% { stroke-dashoffset: 400; }
-            100% { stroke-dashoffset: 0; }
-        }
-        .studio-pulse-line {
-            stroke-dasharray: 400;
-            animation: pulse-dash 3.5s linear infinite;
-        }
-        @keyframes marquee-scroll {
+        @keyframes marqueeLoop {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
         }
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marquee-scroll 28s linear infinite;
+            animation: marqueeLoop 32s linear infinite;
         }
         .marquee-track:hover {
             animation-play-state: paused;
         }
-        @keyframes slot-fade {
-            0% { opacity: 0; transform: translateY(8px); }
-            15% { opacity: 1; transform: translateY(0); }
-            85% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-8px); }
+        .sortable-ghost {
+            opacity: 0.4;
+            transform: scale(0.96);
         }
-        .slot-word-anim {
-            animation: slot-fade 2.8s ease-in-out infinite;
+        .sortable-chosen {
+            box-shadow: 0 20px 25px -5px rgba(79, 70, 229, 0.25);
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-[100dvh] flex flex-col transition-colors duration-200 selection:bg-brand-500 selection:text-white">
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-200 selection:bg-brand-500 selection:text-white">
 
-    <!-- Top Navigation Bar -->
-    <header id="main-header" class="sticky top-0 z-30 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5 sm:py-3 shadow-sm">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+    <!-- Top Navigation Header -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-2.5 sm:py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
             <!-- Brand Logo -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-violet-500 flex items-center justify-center text-white shadow-md shrink-0">
-                    <i class="fa-solid fa-layer-group text-base sm:text-lg"></i>
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-brand-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-brand-500/20 shrink-0">
+                    <i class="fa-solid fa-file-pdf text-base sm:text-lg"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-base sm:text-xl tracking-tight bg-gradient-to-r from-brand-600 to-violet-600 dark:from-brand-400 dark:to-violet-400 bg-clip-text text-transparent">
+                    <h1 class="font-bold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white leading-tight">
                         PDF & Image Studio
                     </h1>
-                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 hidden sm:block">รวม ตัด เพิ่มหน้า PDF และรูปภาพ • ปลอดภัย 100% ประมวลผลในเครื่อง</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">
+                        รวม ตัด แต่งไฟล์เอกสารบนเบราว์เซอร์ 100%
+                    </p>
                 </div>
             </div>
 
             <!-- Action Controls -->
             <div class="flex items-center gap-1.5 sm:gap-3">
+                <!-- QR Code Generator Button -->
+                <button onclick="openQrModal()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 hover:bg-slate-50 dark:hover:bg-slate-600 text-xs sm:text-sm font-medium shadow-xs transition active:scale-95 min-h-[38px]" title="สร้าง QR Code">
+                    <i class="fa-solid fa-qrcode text-brand-600 dark:text-brand-400"></i>
+                    <span class="hidden md:inline">สร้าง QR Code</span>
+                </button>
+
                 <!-- Paste Button (รองรับทั้งกดปุ่มวางบนมือถือ/แท็บเล็ต และ Ctrl+V บนคอมพิวเตอร์) -->
                 <button onclick="pasteFromClipboardButton()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700/70 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95 min-h-[38px]" title="วางรูปภาพจากคลิปบอร์ด (หรือกด Ctrl+V)">
                     <i class="fa-solid fa-paste text-brand-600 dark:text-brand-400"></i>
@@ -358,7 +332,7 @@
                     </ul>
 
                     <!-- CTA Action Row -->
-                    <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto">
                         <button type="button" onclick="document.getElementById('file-input').click()" 
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm sm:text-base font-semibold shadow-lg shadow-brand-500/25 transition active:scale-95">
                             <i class="fa-solid fa-folder-plus"></i>
@@ -366,9 +340,14 @@
                             <i class="fa-solid fa-arrow-right text-xs opacity-80"></i>
                         </button>
                         <button type="button" onclick="pasteFromClipboardButton()" 
-                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-xs transition active:scale-95">
+                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-xs transition active:scale-95">
                             <i class="fa-solid fa-paste text-brand-600 dark:text-brand-400"></i>
-                            <span>วางภาพจากคลิปบอร์ด</span>
+                            <span>วางภาพ</span>
+                        </button>
+                        <button type="button" onclick="openQrModal()" 
+                                class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/80 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 text-sm font-medium shadow-xs transition active:scale-95">
+                            <i class="fa-solid fa-qrcode text-indigo-600 dark:text-indigo-400"></i>
+                            <span>สร้าง QR Code</span>
                         </button>
                     </div>
                 </div>
@@ -656,6 +635,79 @@
             <div class="flex justify-end gap-2 mt-6 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <button onclick="closeWatermarkModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-sm font-medium transition">ปิด</button>
                 <button onclick="saveWatermarkSettings()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">บันทึกการตั้งค่า</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Generator Modal -->
+    <div id="qr-modal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeQrModal(event)">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700" onclick="event.stopPropagation()">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i class="fa-solid fa-qrcode text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">สร้าง QR Code</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">ดาวน์โหลดเป็นรูปภาพ หรือแทรกลงเอกสารได้ทันที</p>
+                    </div>
+                </div>
+                <button onclick="closeQrModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Live QR Preview Box -->
+            <div class="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center mb-4">
+                <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
+                    <canvas id="qr-preview-canvas" class="w-44 h-44 block"></canvas>
+                </div>
+                <p id="qr-caption-preview" class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-2.5 text-center max-w-full truncate px-2 hidden"></p>
+            </div>
+
+            <!-- Inputs -->
+            <div class="space-y-3">
+                <div>
+                    <label for="qr-text-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ลิงก์เว็บไซต์ (URL) หรือข้อความที่ต้องการ</label>
+                    <input type="text" id="qr-text-input" value="https://github.com" placeholder="เช่น https://example.com หรือข้อความ..." 
+                        oninput="updateQrPreview()"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="qr-caption-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">คำอธิบายใต้ QR (ไม่บังคับ)</label>
+                        <input type="text" id="qr-caption-input" placeholder="เช่น สแกนเพื่อเปิดลิงก์" 
+                            oninput="updateQrPreview()"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+
+                    <div>
+                        <label for="qr-color-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">สีของ QR Code</label>
+                        <div class="flex items-center gap-2">
+                            <input type="color" id="qr-color-input" value="#0f172a" oninput="updateQrPreview()" class="w-9 h-9 rounded-lg border border-slate-300 dark:border-slate-600 cursor-pointer bg-transparent p-0.5">
+                            <select id="qr-color-preset" onchange="document.getElementById('qr-color-input').value = this.value; updateQrPreview();" class="flex-1 px-2.5 py-2 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-xs font-medium">
+                                <option value="#0f172a">สีดำมาตรฐาน</option>
+                                <option value="#4f46e5">สีน้ำเงิน Indigo</option>
+                                <option value="#059669">สีเขียวมรกต</option>
+                                <option value="#be123c">สีแดงเข้ม</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <button type="button" onclick="downloadQrPng()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition active:scale-95">
+                    <i class="fa-solid fa-download text-brand-600 dark:text-brand-400"></i>
+                    <span>โหลดรูป PNG</span>
+                </button>
+                <button type="button" onclick="addQrToWorkspace()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                    <span>แทรกเข้าเอกสาร</span>
+                </button>
             </div>
         </div>
     </div>
@@ -1936,8 +1988,140 @@
                 closeConfirmModal();
                 closeEditorModal();
                 closeWatermarkModal();
+                closeQrModal();
             }
         });
+
+        // ==========================================
+        // 5. ระบบสร้าง QR Code (Generate PNG & Add to Workspace)
+        // ==========================================
+
+        function openQrModal() {
+            const modal = document.getElementById('qr-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateQrPreview();
+        }
+
+        function closeQrModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const modal = document.getElementById('qr-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateQrPreview() {
+            const text = document.getElementById('qr-text-input').value.trim() || 'https://github.com';
+            const color = document.getElementById('qr-color-input').value;
+            const caption = document.getElementById('qr-caption-input').value.trim();
+
+            const canvas = document.getElementById('qr-preview-canvas');
+            new QRious({
+                element: canvas,
+                value: text,
+                size: 512,
+                level: 'H',
+                foreground: color,
+                background: '#ffffff'
+            });
+
+            const captionEl = document.getElementById('qr-caption-preview');
+            if (caption) {
+                captionEl.textContent = caption;
+                captionEl.classList.remove('hidden');
+            } else {
+                captionEl.classList.add('hidden');
+            }
+        }
+
+        /**
+         * สร้างภาพ QR Code ความละเอียดสูงพร้อมขอบขาวและคำอธิบาย (ถ้ามี)
+         */
+        function renderFinalQrDataUrl() {
+            const text = document.getElementById('qr-text-input').value.trim();
+            if (!text) {
+                showToast('กรุณากรอกลิงก์หรือข้อความก่อนสร้าง QR Code', 'error');
+                return null;
+            }
+            const color = document.getElementById('qr-color-input').value;
+            const caption = document.getElementById('qr-caption-input').value.trim();
+
+            const qrCanvas = document.createElement('canvas');
+            new QRious({
+                element: qrCanvas,
+                value: text,
+                size: 600,
+                level: 'H',
+                foreground: color,
+                background: '#ffffff'
+            });
+
+            const padding = 48;
+            const extraBottom = caption ? 56 : 0;
+            const outCanvas = document.createElement('canvas');
+            outCanvas.width = qrCanvas.width + padding * 2;
+            outCanvas.height = qrCanvas.height + padding * 2 + extraBottom;
+
+            const ctx = outCanvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, outCanvas.width, outCanvas.height);
+            ctx.drawImage(qrCanvas, padding, padding);
+
+            if (caption) {
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 28px Prompt, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(caption, outCanvas.width / 2, qrCanvas.height + padding + 26, qrCanvas.width);
+            }
+
+            return outCanvas.toDataURL('image/png');
+        }
+
+        function downloadQrPng() {
+            const dataUrl = renderFinalQrDataUrl();
+            if (!dataUrl) return;
+
+            const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = `QRCode_${timestamp}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('ดาวน์โหลดรูปภาพ QR Code สำเร็จ!', 'success');
+        }
+
+        function addQrToWorkspace() {
+            const dataUrl = renderFinalQrDataUrl();
+            if (!dataUrl) return;
+
+            const text = document.getElementById('qr-text-input').value.trim();
+            const caption = document.getElementById('qr-caption-input').value.trim();
+            const labelName = caption ? `QR: ${caption}` : `QR: ${text.slice(0, 28)}`;
+
+            const fileId = 'qr_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+            state.sourceFiles[fileId] = {
+                name: labelName,
+                type: 'image',
+                dataUrl: dataUrl,
+                mimeType: 'image/png'
+            };
+
+            state.pages.push({
+                id: 'page_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
+                fileId: fileId,
+                pageIndex: 0,
+                rotation: 0,
+                thumbUrl: dataUrl,
+                selected: false,
+                label: labelName
+            });
+
+            closeQrModal();
+            renderWorkspace();
+            showToast('เพิ่มหน้า QR Code เข้าสู่เอกสารแล้ว!', 'success');
+        }
 
         // Hero Rotating Slot Text Animation
         const heroSlotWords = [
