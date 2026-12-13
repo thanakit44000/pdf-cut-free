@@ -163,17 +163,11 @@
                                 <stop offset="100%" stop-color="#eef2ff"/>
                             </linearGradient>
                         </defs>
-                        <!-- Rounded App Tile -->
                         <rect width="64" height="64" rx="18" fill="url(#logo-grad-bg)"/>
-                        <!-- Back Layered Document -->
                         <rect x="15" y="13" width="26" height="33" rx="5" fill="#ffffff" fill-opacity="0.25"/>
-                        <!-- Front Main Document with Folded Corner -->
                         <path d="M22 18H36.5L46 27.5V46C46 48.2091 44.2091 50 42 50H22C19.7909 50 18 48.2091 18 46V22C18 19.7909 19.7909 18 22 18Z" fill="url(#logo-grad-sheet)"/>
-                        <!-- Folded Corner Accent -->
                         <path d="M36.5 18V25.5C36.5 26.6046 37.3954 27.5 38.5 27.5H46L36.5 18Z" fill="#c7d2fe"/>
-                        <!-- Document Content Lines -->
                         <path d="M24 33H37M24 39H32" stroke="#4f46e5" stroke-width="2.8" stroke-linecap="round"/>
-                        <!-- Plus / Merge Badge -->
                         <circle cx="45" cy="45" r="9.5" fill="#10b981" stroke="#4f46e5" stroke-width="2"/>
                         <path d="M45 41.5V48.5M41.5 45H48.5" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
                     </svg>
@@ -183,7 +177,7 @@
                         <h1 class="text-sm sm:text-lg font-bold tracking-tight leading-tight truncate text-slate-900 dark:text-white">PDF & Image Studio</h1>
                         <span class="hidden sm:inline-block px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider rounded-md bg-brand-100 text-brand-700 dark:bg-brand-900/60 dark:text-brand-300">PRO</span>
                     </div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">รวม ตัด สแกน ลายน้ำ & ดึงข้อความ OCR</p>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block truncate">รวม ตัด เซ็นชื่อ สแกน ลายน้ำ & OCR</p>
                 </div>
             </a>
 
@@ -195,7 +189,7 @@
                     <span class="hidden md:inline">สร้าง QR Code</span>
                 </button>
 
-                <!-- Paste Button (รองรับทั้งกดปุ่มวางบนมือถือ/แท็บเล็ต และ Ctrl+V บนคอมพิวเตอร์) -->
+                <!-- Paste Button -->
                 <button onclick="pasteFromClipboardButton()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-700/70 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition active:scale-95 min-h-[38px]" title="วางรูปภาพจากคลิปบอร์ด (หรือกด Ctrl+V)">
                     <i class="fa-solid fa-paste text-brand-600 dark:text-brand-400"></i>
                     <span class="hidden lg:inline">วางภาพ</span>
@@ -208,7 +202,7 @@
                     <span class="hidden md:inline">เพิ่มหน้าว่าง</span>
                 </button>
 
-                <!-- Add Files Button (รองรับทั้งไฟล์และการถ่ายภาพบนมือถือ) -->
+                <!-- Add Files Button -->
                 <label for="file-input" class="cursor-pointer inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-brand-600 sm:bg-white dark:bg-brand-600 sm:dark:bg-slate-700 text-white sm:text-slate-800 sm:dark:text-slate-100 border border-transparent sm:border-slate-300 sm:dark:border-slate-600 hover:bg-brand-700 sm:hover:bg-slate-50 sm:dark:hover:bg-slate-600 text-xs sm:text-sm font-medium shadow-xs transition active:scale-95 min-h-[38px]">
                     <i class="fa-solid fa-plus text-white sm:text-brand-600 sm:dark:text-brand-400"></i>
                     <span>เพิ่มไฟล์</span>
@@ -224,12 +218,11 @@
         </div>
     </header>
 
-    <!-- Toolbar (แสดงเมื่อมีไฟล์ในระบบ - ใช้ static บนมือถือและ sticky บนจอใหญ่เพื่อไม่ให้บังพื้นที่หน้าจอ) -->
+    <!-- Workspace Toolbar -->
     <div id="workspace-toolbar" class="hidden bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-3 sm:px-4 py-2.5 md:sticky md:top-[64px] z-20 shadow-xs">
         <div class="max-w-7xl mx-auto flex flex-col gap-2.5">
             <!-- Row 1: Selection & Quick Tools -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <!-- Left Stats & Selection -->
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm">
                     <span class="font-semibold text-slate-700 dark:text-slate-200">
                         ทั้งหมด <span id="total-pages-count" class="text-brand-600 dark:text-brand-400">0</span> หน้า
@@ -246,34 +239,28 @@
                     </button>
                 </div>
 
-                <!-- Right Document Tools (Watermark & Reset) -->
                 <div class="flex items-center gap-1.5 sm:gap-2">
-                    <!-- Watermark Modal Trigger -->
                     <button onclick="openWatermarkModal()" id="btn-watermark" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-700/60 hover:bg-slate-100 dark:hover:bg-slate-700 text-xs font-medium transition active:scale-95">
                         <i class="fa-solid fa-stamp text-indigo-500"></i>
                         <span>ลายน้ำ</span>
                         <span id="watermark-active-badge" class="hidden w-2 h-2 rounded-full bg-emerald-500"></span>
                     </button>
 
-                    <!-- Clear All -->
                     <button onclick="confirmClearAll()" class="p-2 rounded-xl text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 transition active:scale-95" title="ล้างหน้าทั้งหมด">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
                 </div>
             </div>
 
-            <!-- Row 2: Export Settings (Filename, Size, Compression, Export Buttons) -->
+            <!-- Row 2: Export Settings -->
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-2 border-t border-slate-100 dark:border-slate-700/60">
-                <!-- Export Configuration Inputs (Responsive Grid on Mobile/Tablet) -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 lg:flex lg:flex-wrap items-center gap-2 w-full lg:w-auto">
-                    <!-- Custom Filename -->
                     <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 px-3 py-2 sm:py-1.5 rounded-xl text-xs w-full lg:w-auto">
                         <i class="fa-solid fa-pen-to-square text-slate-400 shrink-0"></i>
                         <input type="text" id="export-filename-input" placeholder="ตั้งชื่อไฟล์ (ไม่บังคับ)" 
                             class="bg-transparent w-full lg:w-44 font-medium text-slate-700 dark:text-slate-200 placeholder-slate-400 focus:outline-none">
                     </div>
 
-                    <!-- Page Size Setting for Images -->
                     <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 px-3 py-2 sm:py-1.5 rounded-xl text-xs w-full lg:w-auto">
                         <label for="page-size-select" class="text-slate-500 dark:text-slate-400 shrink-0">ขนาดหน้า:</label>
                         <select id="page-size-select" class="bg-transparent w-full font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer">
@@ -282,7 +269,6 @@
                         </select>
                     </div>
 
-                    <!-- Compression / Quality Setting -->
                     <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-700 px-3 py-2 sm:py-1.5 rounded-xl text-xs w-full lg:w-auto" title="เลือกระดับการบีบอัดขนาดไฟล์ PDF">
                         <i class="fa-solid fa-compress text-slate-400 shrink-0"></i>
                         <select id="compression-select" class="bg-transparent w-full font-medium text-slate-700 dark:text-slate-200 focus:outline-none cursor-pointer">
@@ -293,21 +279,17 @@
                     </div>
                 </div>
 
-                <!-- Action Export Buttons -->
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full lg:w-auto">
-                    <!-- Export as Images (JPG) -->
                     <button onclick="exportAsImages()" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-medium shadow-xs transition active:scale-95" title="บันทึกเป็นไฟล์รูปภาพ JPG (หรือ ZIP หากมีหลายหน้า)">
                         <i class="fa-regular fa-images"></i>
                         <span>บันทึกเป็นรูปภาพ</span>
                     </button>
 
-                    <!-- Export Selected (ตัด/แยกเฉพาะหน้าที่เลือก) -->
                     <button id="btn-export-selected" onclick="exportPDF(true)" class="hidden items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-medium shadow-sm transition active:scale-95">
                         <i class="fa-solid fa-scissors"></i>
                         <span>ตัดที่เลือก (<span id="export-selected-count">0</span>)</span>
                     </button>
 
-                    <!-- Export All Merged PDF -->
                     <button onclick="exportPDF(false)" class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-brand-500/20 transition active:scale-95">
                         <i class="fa-solid fa-file-export"></i>
                         <span>รวมและดาวน์โหลด PDF</span>
@@ -320,7 +302,7 @@
     <!-- Main Content Area -->
     <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-6 flex flex-col">
         
-        <!-- Ultra-Modern Split Studio Hero Section & Dropzone (แสดงเมื่อยังไม่มีไฟล์ในพื้นที่ทำงาน) -->
+        <!-- Ultra-Modern Split Studio Hero Section & Dropzone -->
         <section id="empty-dropzone" class="relative flex-1 flex flex-col justify-between rounded-3xl overflow-hidden my-1 sm:my-3 border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/95 shadow-xs hero-grid-bg">
             
             <!-- Ambient Soft Glow Orbs -->
@@ -333,7 +315,6 @@
                 <!-- Left Column: Studio Headline, Rotating Slot, Pulse SVG & Actions (7 cols) -->
                 <div class="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
                     
-                    <!-- Studio Eyebrow Badge -->
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 text-xs font-medium mb-5 shadow-2xs backdrop-blur-xs">
                         <span class="relative flex h-2 w-2">
                             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -344,7 +325,6 @@
                         <span>ประมวลผลในเครื่อง 100%</span>
                     </div>
 
-                    <!-- Main Headline with Animated SVG Pulse Underline -->
                     <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.2] mb-3">
                         จัดการไฟล์เอกสาร<br>
                         <span class="relative inline-block bg-gradient-to-r from-brand-600 via-indigo-500 to-violet-600 dark:from-brand-400 dark:via-indigo-400 dark:to-violet-400 bg-clip-text text-transparent pb-2">
@@ -363,7 +343,6 @@
                         </span>
                     </h2>
 
-                    <!-- Dynamic Rotating Slot Subtitle -->
                     <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg font-medium mb-5 flex flex-wrap items-center justify-center lg:justify-start gap-1.5">
                         <span>รวมไฟล์ ตัดหน้า และแต่งเอกสารด้วย</span>
                         <span id="hero-rotating-slot" class="slot-word-anim inline-flex items-center px-2.5 py-0.5 rounded-lg bg-brand-50 dark:bg-brand-950/90 border border-brand-200/80 dark:border-brand-800/80 text-brand-700 dark:text-brand-300 font-semibold text-sm sm:text-base">
@@ -371,11 +350,10 @@
                         </span>
                     </p>
 
-                    <!-- Clean Feature Checkpoints -->
                     <ul class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-7">
                         <li class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-bolt text-amber-500"></i>
-                            <span>ไม่ต้องอัปโหลดขึ้นคลาวด์</span>
+                            <i class="fa-solid fa-signature text-emerald-500"></i>
+                            <span>เซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร</span>
                         </li>
                         <li class="flex items-center gap-1.5">
                             <i class="fa-solid fa-wand-magic-sparkles text-brand-500"></i>
@@ -387,7 +365,6 @@
                         </li>
                     </ul>
 
-                    <!-- CTA Action Row -->
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3 w-full sm:w-auto">
                         <button type="button" onclick="document.getElementById('file-input').click()" 
                                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white text-sm sm:text-base font-semibold shadow-lg shadow-brand-500/25 transition active:scale-95">
@@ -413,20 +390,19 @@
                     <div onclick="document.getElementById('file-input').click()" 
                          class="group relative rounded-3xl p-6 sm:p-7 bg-white/85 dark:bg-slate-800/75 backdrop-blur-md border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-500 dark:hover:border-brand-400 shadow-xl shadow-slate-200/60 dark:shadow-none transition-all duration-300 cursor-pointer hover:-translate-y-1">
                         
-                        <!-- Floating Mini Preview Cards Stack (Decorative Studio Visual) -->
                         <div class="relative h-36 sm:h-40 flex items-center justify-center mb-4">
-                            <!-- Back Left Card (Image) -->
+                            <!-- Back Left Card -->
                             <div class="absolute -translate-x-12 sm:-translate-x-14 -rotate-12 w-24 h-32 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-100 dark:from-emerald-950/90 dark:to-slate-800 border border-emerald-200 dark:border-emerald-800/60 p-2.5 shadow-md transition-transform duration-300 group-hover:-translate-x-16 group-hover:-rotate-15 flex flex-col justify-between">
-                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500 text-white w-fit">IMG</span>
-                                <div class="space-y-1.5 opacity-60">
-                                    <div class="w-full h-10 rounded bg-emerald-300/50 dark:bg-emerald-700/40 flex items-center justify-center">
-                                        <i class="fa-regular fa-image text-emerald-600 dark:text-emerald-400 text-sm"></i>
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500 text-white w-fit">SIGN</span>
+                                <div class="space-y-1.5 opacity-70">
+                                    <div class="w-full h-10 rounded bg-emerald-300/40 dark:bg-emerald-700/40 flex items-center justify-center">
+                                        <i class="fa-solid fa-signature text-emerald-600 dark:text-emerald-400 text-sm"></i>
                                     </div>
                                     <div class="w-3/4 h-1.5 rounded bg-emerald-400/50"></div>
                                 </div>
                             </div>
 
-                            <!-- Back Right Card (Watermark/Scan) -->
+                            <!-- Back Right Card -->
                             <div class="absolute translate-x-12 sm:translate-x-14 rotate-12 w-24 h-32 rounded-xl bg-gradient-to-br from-amber-50 to-orange-100 dark:from-amber-950/90 dark:to-slate-800 border border-amber-200 dark:border-amber-800/60 p-2.5 shadow-md transition-transform duration-300 group-hover:translate-x-16 group-hover:rotate-15 flex flex-col justify-between">
                                 <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500 text-white w-fit">SCAN</span>
                                 <div class="my-auto text-center">
@@ -477,6 +453,8 @@
                     <div class="flex items-center gap-8 shrink-0">
                         <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-brand-500"></i> รวมไฟล์ PDF & รูปภาพไม่จำกัด</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-signature text-emerald-500"></i> เซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-scissors text-amber-500"></i> ตัดแยกเฉพาะหน้าที่ต้องการ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-language text-indigo-500"></i> ดึงข้อความจากภาพ & PDF (OCR ไทย/อังกฤษ)</span>
@@ -484,8 +462,6 @@
                         <span class="flex items-center gap-2"><i class="fa-solid fa-crop-simple text-emerald-500"></i> ครอปตัดขอบ & โหมดสแกนขาว-ดำ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-stamp text-rose-500"></i> คาดลายน้ำ "สำเนาถูกต้อง" ภาษาไทย</span>
-                        <span class="text-slate-300 dark:text-slate-700">/</span>
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-compress text-indigo-500"></i> บีบอัดย่อขนาดไฟล์ PDF</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-teal-500"></i> 100% Client-Side ปลอดภัยสูงสุด</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
@@ -494,6 +470,8 @@
                     <div class="flex items-center gap-8 shrink-0" aria-hidden="true">
                         <span class="flex items-center gap-2"><i class="fa-solid fa-layer-group text-brand-500"></i> รวมไฟล์ PDF & รูปภาพไม่จำกัด</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
+                        <span class="flex items-center gap-2"><i class="fa-solid fa-signature text-emerald-500"></i> เซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร</span>
+                        <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-scissors text-amber-500"></i> ตัดแยกเฉพาะหน้าที่ต้องการ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-language text-indigo-500"></i> ดึงข้อความจากภาพ & PDF (OCR ไทย/อังกฤษ)</span>
@@ -501,8 +479,6 @@
                         <span class="flex items-center gap-2"><i class="fa-solid fa-crop-simple text-emerald-500"></i> ครอปตัดขอบ & โหมดสแกนขาว-ดำ</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-stamp text-rose-500"></i> คาดลายน้ำ "สำเนาถูกต้อง" ภาษาไทย</span>
-                        <span class="text-slate-300 dark:text-slate-700">/</span>
-                        <span class="flex items-center gap-2"><i class="fa-solid fa-compress text-indigo-500"></i> บีบอัดย่อขนาดไฟล์ PDF</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
                         <span class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-teal-500"></i> 100% Client-Side ปลอดภัยสูงสุด</span>
                         <span class="text-slate-300 dark:text-slate-700">/</span>
@@ -549,12 +525,15 @@
     <!-- Image/Page Preview Modal -->
     <div id="preview-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closePreviewModal(event)">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
-            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 truncate">
                     <span id="preview-badge" class="px-2 py-0.5 text-xs font-bold rounded bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-300">หน้า 1</span>
                     <h3 id="preview-filename" class="font-medium text-sm truncate">filename.pdf</h3>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="preview-sign-btn" class="px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 hover:bg-emerald-100 text-xs font-medium transition">
+                        <i class="fa-solid fa-signature mr-1"></i> เซ็นชื่อ
+                    </button>
                     <button id="preview-ocr-btn" class="px-3 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-100 text-xs font-medium transition">
                         <i class="fa-solid fa-language mr-1"></i> ดึงข้อความ (OCR)
                     </button>
@@ -575,7 +554,6 @@
     <!-- Image Editor Modal (Crop & Document Scan Filter) -->
     <div id="editor-modal" class="fixed inset-0 z-50 bg-slate-900/85 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700">
-            <!-- Header -->
             <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center">
@@ -591,14 +569,11 @@
                 </button>
             </div>
 
-            <!-- Cropper Canvas Area -->
             <div class="flex-1 bg-slate-950 relative overflow-hidden min-h-[300px] sm:min-h-[420px] flex items-center justify-center">
                 <img id="editor-target-img" src="" alt="Edit target" class="max-w-full max-h-[60vh] block">
             </div>
 
-            <!-- Filter & Action Controls -->
             <div class="p-4 bg-slate-50 dark:bg-slate-800/95 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <!-- Scan Filter Presets -->
                 <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
                     <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 mr-1">โหมดภาพ:</span>
                     <button type="button" onclick="setEditorFilter('none')" data-filter="none" class="editor-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 text-white transition">
@@ -612,7 +587,6 @@
                     </button>
                 </div>
 
-                <!-- Save / Cancel -->
                 <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
                     <button onclick="resetEditorCrop()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 text-xs font-medium transition">
                         รีเซ็ตกรอบ
@@ -647,13 +621,11 @@
             </div>
 
             <div class="space-y-4">
-                <!-- Enable Toggle -->
                 <label class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-700/50 cursor-pointer">
                     <span class="text-sm font-semibold">เปิดใช้งานลายน้ำ</span>
                     <input type="checkbox" id="wm-enabled" class="w-5 h-5 rounded text-brand-600 focus:ring-brand-500">
                 </label>
 
-                <!-- Text Input & Presets -->
                 <div>
                     <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ข้อความลายน้ำ (รองรับภาษาไทย)</label>
                     <input type="text" id="wm-text" value="สำเนาถูกต้อง" placeholder="พิมพ์ข้อความลายน้ำ..." 
@@ -665,7 +637,6 @@
                     </div>
                 </div>
 
-                <!-- Color, Opacity, Position -->
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">สีข้อความ</label>
@@ -685,7 +656,6 @@
                     </div>
                 </div>
 
-                <!-- Opacity Slider -->
                 <div>
                     <div class="flex justify-between text-xs mb-1">
                         <span class="text-slate-600 dark:text-slate-300 font-medium">ความเข้ม (Opacity)</span>
@@ -705,7 +675,6 @@
     <!-- QR Code Generator Modal -->
     <div id="qr-modal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeQrModal(event)">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700" onclick="event.stopPropagation()">
-            <!-- Modal Header -->
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-xl bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center">
@@ -721,7 +690,6 @@
                 </button>
             </div>
 
-            <!-- Live QR Preview Box -->
             <div class="bg-slate-50 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 flex flex-col items-center justify-center mb-4">
                 <div class="bg-white p-3 rounded-xl shadow-sm border border-slate-100">
                     <canvas id="qr-preview-canvas" class="w-44 h-44 block"></canvas>
@@ -729,7 +697,6 @@
                 <p id="qr-caption-preview" class="text-xs font-semibold text-slate-700 dark:text-slate-200 mt-2.5 text-center max-w-full truncate px-2 hidden"></p>
             </div>
 
-            <!-- Inputs -->
             <div class="space-y-3">
                 <div>
                     <label for="qr-text-input" class="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">ลิงก์เว็บไซต์ (URL) หรือข้อความที่ต้องการ</label>
@@ -761,7 +728,6 @@
                 </div>
             </div>
 
-            <!-- Action Buttons -->
             <div class="grid grid-cols-2 gap-2.5 mt-5 pt-4 border-t border-slate-100 dark:border-slate-700">
                 <button type="button" onclick="downloadQrPng()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 text-xs sm:text-sm font-semibold transition active:scale-95">
                     <i class="fa-solid fa-download text-brand-600 dark:text-brand-400"></i>
@@ -778,7 +744,6 @@
     <!-- OCR Text Extraction Modal (ดึงข้อความภาษาไทย + อังกฤษ) -->
     <div id="ocr-modal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center p-4" onclick="closeOcrModal(event)">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border border-slate-200 dark:border-slate-700 flex flex-col max-h-[90vh]" onclick="event.stopPropagation()">
-            <!-- Header -->
             <div class="flex items-center justify-between mb-3">
                 <div class="flex items-center gap-2.5">
                     <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
@@ -794,7 +759,6 @@
                 </button>
             </div>
 
-            <!-- Language Selector & Re-run Bar -->
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-700">
                 <div class="flex items-center gap-2 text-xs">
                     <label for="ocr-lang-select" class="font-medium text-slate-600 dark:text-slate-300">ภาษาที่อ่าน:</label>
@@ -810,7 +774,6 @@
                 </button>
             </div>
 
-            <!-- Progress Bar (แสดงระหว่างประมวลผล) -->
             <div id="ocr-progress-box" class="hidden my-6 p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 text-center">
                 <div class="w-10 h-10 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3"></div>
                 <p id="ocr-status-text" class="text-sm font-semibold text-indigo-900 dark:text-indigo-200 mb-2">กำลังโหลดโมเดลภาษาไทยและอ่านข้อความ...</p>
@@ -820,13 +783,11 @@
                 <p id="ocr-progress-pct" class="text-xs text-indigo-600 dark:text-indigo-400 font-bold mt-1.5">10%</p>
             </div>
 
-            <!-- Extracted Text Area -->
             <div id="ocr-result-box" class="flex-1 flex flex-col min-h-[220px]">
                 <textarea id="ocr-output-textarea" rows="10" placeholder="ข้อความที่ดึงได้จากภาพหรือ PDF จะปรากฏที่นี่ (สามารถพิมพ์แก้ไขเพิ่มเติมได้)..."
                     class="w-full flex-1 p-3.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/80 text-sm leading-relaxed text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
             </div>
 
-            <!-- Footer Actions -->
             <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-slate-100 dark:border-slate-700">
                 <span id="ocr-char-count" class="text-xs text-slate-500 dark:text-slate-400">0 ตัวอักษร</span>
                 <div class="flex items-center gap-2">
@@ -843,7 +804,126 @@
         </div>
     </div>
 
-    <!-- Custom Confirm Modal (แทนการใช้ confirm() ของเบราว์เซอร์) -->
+    <!-- E-Signature Modal (เซ็นชื่อสด & ลากวางบนเอกสาร) -->
+    <div id="sign-modal" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4" onclick="closeSignModal(event)">
+        <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-700" onclick="event.stopPropagation()">
+            <!-- Header -->
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        <i class="fa-solid fa-signature text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sm sm:text-base">เซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร (E-Signature)</h3>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400">วาดลายเซ็นหรืออัปโหลดรูป แล้วลากไปวางตรงจุดที่ต้องการบนเอกสาร</p>
+                    </div>
+                </div>
+                <button onclick="closeSignModal()" class="w-8 h-8 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 flex items-center justify-center text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Main Body: Left Document Canvas + Right Signature Controls -->
+            <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
+                <!-- Left: Document Interactive Placement Area (7 cols) -->
+                <div class="lg:col-span-7 bg-slate-100 dark:bg-slate-900/70 p-4 flex items-center justify-center overflow-auto min-h-[300px] sm:min-h-[420px] select-none">
+                    <div id="sign-doc-stage" class="relative inline-block shadow-lg bg-white">
+                        <img id="sign-doc-img" src="" alt="Document to sign" class="max-w-full max-h-[62vh] block pointer-events-none select-none">
+                        <!-- Draggable Signature Box -->
+                        <div id="sign-overlay-box" class="hidden absolute cursor-move border-2 border-dashed border-emerald-500 bg-emerald-500/10 rounded-lg p-1 touch-none group" style="left: 50%; top: 75%; width: 160px; transform: translate(-50%, -50%);">
+                            <img id="sign-overlay-img" src="" alt="Signature" class="w-full h-auto block pointer-events-none select-none">
+                            <div id="sign-overlay-date" class="hidden text-center font-bold text-slate-800 leading-tight mt-0.5 pointer-events-none select-none" style="font-size: 11px;"></div>
+                            <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-emerald-600 text-white text-[9px] px-1.5 py-0.5 rounded whitespace-nowrap shadow-xs pointer-events-none">
+                                ลากย้ายตำแหน่ง
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Signature Creation & Settings (5 cols) -->
+                <div class="lg:col-span-5 p-4 sm:p-5 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-700 flex flex-col justify-between gap-4 bg-white dark:bg-slate-800">
+                    <div class="space-y-4">
+                        <!-- Tabs: Draw vs Upload -->
+                        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-700/70 text-xs font-semibold">
+                            <button type="button" id="sig-tab-draw" onclick="switchSigTab('draw')" class="py-2 rounded-lg bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-2xs transition">
+                                <i class="fa-solid fa-pen-nib mr-1"></i> เซ็นชื่อสด
+                            </button>
+                            <button type="button" id="sig-tab-upload" onclick="switchSigTab('upload')" class="py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">
+                                <i class="fa-solid fa-upload mr-1"></i> อัปโหลดรูป
+                            </button>
+                        </div>
+
+                        <!-- Panel 1: Signature Pad -->
+                        <div id="sig-panel-draw" class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-xs font-medium text-slate-500">สีหมึก:</span>
+                                    <button type="button" onclick="setSigInkColor('#1d4ed8')" class="w-6 h-6 rounded-full bg-blue-700 ring-2 ring-offset-1 ring-brand-500 sig-color-dot" data-color="#1d4ed8" title="สีน้ำเงิน"></button>
+                                    <button type="button" onclick="setSigInkColor('#0f172a')" class="w-6 h-6 rounded-full bg-slate-900 sig-color-dot" data-color="#0f172a" title="สีดำ"></button>
+                                    <button type="button" onclick="setSigInkColor('#dc2626')" class="w-6 h-6 rounded-full bg-red-600 sig-color-dot" data-color="#dc2626" title="สีแดง"></button>
+                                </div>
+                                <button type="button" onclick="clearSignaturePad()" class="text-xs text-rose-600 hover:underline font-medium">
+                                    <i class="fa-solid fa-eraser mr-1"></i> ล้างกระดาน
+                                </button>
+                            </div>
+                            <div class="border-2 border-slate-300 dark:border-slate-600 rounded-xl bg-white overflow-hidden relative">
+                                <canvas id="sig-pad-canvas" width="400" height="170" class="w-full h-36 touch-none cursor-crosshair block"></canvas>
+                                <span class="absolute bottom-1.5 right-2.5 text-[10px] text-slate-400 pointer-events-none">ใช้นิ้วหรือเมาส์เซ็นในกรอบนี้</span>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Upload Signature Image -->
+                        <div id="sig-panel-upload" class="hidden space-y-2.5">
+                            <label for="sig-file-input" class="flex flex-col items-center justify-center p-5 border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl cursor-pointer hover:border-brand-500 bg-slate-50 dark:bg-slate-700/40 text-center transition">
+                                <i class="fa-regular fa-image text-2xl text-brand-500 mb-1.5"></i>
+                                <span class="text-xs font-semibold">เลือกรูปลายเซ็น (JPG / PNG)</span>
+                                <span class="text-[11px] text-slate-400 mt-0.5">ระบบจะตัดพื้นหลังสีขาวให้โปร่งใสอัตโนมัติ</span>
+                            </label>
+                            <input type="file" id="sig-file-input" accept="image/*" class="hidden" onchange="handleSigImageUpload(event)">
+                        </div>
+
+                        <!-- Saved Signature Quick Reuse -->
+                        <div id="sig-saved-box" class="hidden p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 flex items-center justify-between gap-2">
+                            <span class="text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+                                <i class="fa-solid fa-clock-rotate-left mr-1"></i> มีลายเซ็นที่บันทึกไว้ล่าสุด
+                            </span>
+                            <button type="button" onclick="applySavedSignature()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                                ใช้ซ้ำ
+                            </button>
+                        </div>
+
+                        <!-- Size & Date Controls -->
+                        <div class="space-y-3 pt-2 border-t border-slate-100 dark:border-slate-700">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1">
+                                    <span class="font-medium text-slate-600 dark:text-slate-300">ขนาดลายเซ็นบนกระดาษ</span>
+                                    <span id="sig-size-val" class="font-bold text-brand-600">26%</span>
+                                </div>
+                                <input type="range" id="sig-size-slider" min="10" max="55" value="26" oninput="updateSigOverlaySize(this.value)" class="w-full accent-brand-600">
+                            </div>
+
+                            <label class="flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+                                <input type="checkbox" id="sig-include-date" onchange="toggleSigDatePreview()" class="w-4 h-4 rounded text-brand-600 focus:ring-brand-500">
+                                <span>แนบวันที่ปัจจุบันใต้ลายเซ็น (<span id="sig-today-text"></span>)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Footer Buttons -->
+                    <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-slate-700">
+                        <button type="button" onclick="closeSignModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-medium transition">
+                            ยกเลิก
+                        </button>
+                        <button type="button" onclick="applySignatureToPage()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition active:scale-95">
+                            <i class="fa-solid fa-check mr-1"></i> ประทับลายเซ็นลงหน้านี้
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirm Modal -->
     <div id="confirm-modal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 dark:border-slate-700">
             <div class="w-12 h-12 rounded-full bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400 flex items-center justify-center mb-4">
@@ -874,6 +954,9 @@
             previewPageId: null,
             editingPageId: null,
             ocrPageId: null,
+            signingPageId: null,
+            signingHighResUrl: null,
+            savedSignatureUrl: null,
             cropperInstance: null,
             editorFilter: 'none',
             watermark: {
@@ -893,12 +976,12 @@
         const globalDragOverlay = document.getElementById('global-drag-overlay');
         const loadingOverlay = document.getElementById('loading-overlay');
 
-        // เริ่มต้นระบบ SortableJS สำหรับลากวางเรียงลำดับหน้า (รองรับทั้งเมาส์และหน้าจอสัมผัส)
+        // เริ่มต้นระบบ SortableJS สำหรับลากวางเรียงลำดับหน้า
         const sortable = new Sortable(pagesGrid, {
             animation: 200,
             ghostClass: 'sortable-ghost',
             chosenClass: 'sortable-chosen',
-            handle: '.drag-handle', // ใช้แถบจับด้านบนการ์ดเพื่อให้ไถหน้าจอบนมือถือได้ลื่นไหลไม่ติดขัด
+            handle: '.drag-handle',
             onEnd: function (evt) {
                 const item = state.pages.splice(evt.oldIndex, 1)[0];
                 state.pages.splice(evt.newIndex, 0, item);
@@ -917,7 +1000,6 @@
             }
         });
 
-        // รองรับการกดปุ่มวางภาพจากคลิปบอร์ดบนมือถือ/แท็บเล็ต/คอมพิวเตอร์
         async function pasteFromClipboardButton() {
             try {
                 if (!navigator.clipboard || !navigator.clipboard.read) {
@@ -946,7 +1028,6 @@
             }
         }
 
-        // รองรับการกด Ctrl + V (Paste) ทั่วทั้งหน้าเว็บ
         window.addEventListener('paste', async (e) => {
             const clipboardItems = e.clipboardData?.items;
             if (!clipboardItems) return;
@@ -972,11 +1053,9 @@
             }
         });
 
-        // Global Drag & Drop Events
         let dragCounter = 0;
         window.addEventListener('dragenter', (e) => {
             e.preventDefault();
-            // ตรวจสอบว่าเป็นการลากไฟล์จากภายนอก ไม่ใช่การลากการ์ดเรียงลำดับภายใน
             if (e.dataTransfer.types && Array.from(e.dataTransfer.types).includes('Files')) {
                 dragCounter++;
                 globalDragOverlay.classList.remove('hidden');
@@ -1009,9 +1088,6 @@
             }
         });
 
-        /**
-         * ประมวลผลไฟล์ที่นำเข้าทั้งหมด (ทั้ง PDF และรูปภาพ)
-         */
         async function handleFiles(fileList) {
             const validFiles = Array.from(fileList).filter(f => 
                 f.type === 'application/pdf' || f.type.startsWith('image/')
@@ -1042,14 +1118,10 @@
             }
         }
 
-        /**
-         * แยกหน้าของไฟล์ PDF และเรนเดอร์ภาพตัวอย่าง (Thumbnail)
-         */
         async function processPDFFile(file) {
             const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
             const arrayBuffer = await file.arrayBuffer();
             
-            // เก็บ Buffer ต้นฉบับไว้สำหรับใช้ตอน Export ด้วย pdf-lib
             const bufferCopyForLib = arrayBuffer.slice(0);
             state.sourceFiles[fileId] = {
                 name: file.name,
@@ -1065,7 +1137,6 @@
                 setLoadingText('กำลังอ่านไฟล์ PDF...', `${file.name} (หน้า ${pageNum}/${numPages})`);
                 const page = await pdfDoc.getPage(pageNum);
                 
-                // เรนเดอร์ที่ความละเอียดพอเหมาะสำหรับดูตัวอย่างและซูมดูได้ชัด
                 const viewport = page.getViewport({ scale: 1.5 });
                 const canvas = document.createElement('canvas');
                 const ctx = canvas.getContext('2d');
@@ -1078,7 +1149,7 @@
                 state.pages.push({
                     id: 'page_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6),
                     fileId: fileId,
-                    pageIndex: pageNum - 1, // 0-based index สำหรับ pdf-lib
+                    pageIndex: pageNum - 1,
                     rotation: 0,
                     thumbUrl: thumbUrl,
                     selected: false,
@@ -1087,13 +1158,8 @@
             }
         }
 
-        /**
-         * ประมวลผลไฟล์รูปภาพและแปลงให้อยู่ในรูปแบบมาตรฐานที่ฝังลง PDF ได้
-         */
         async function processImageFile(file) {
             const fileId = 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
-            
-            // แปลงรูปภาพผ่าน Canvas เพื่อให้รองรับ WebP และแก้ปัญหา EXIF Orientation อัตโนมัติ
             const { dataUrl, mimeType } = await normalizeImage(file);
 
             state.sourceFiles[fileId] = {
@@ -1114,9 +1180,6 @@
             });
         }
 
-        /**
-         * แปลงไฟล์ภาพ (รวมถึง WebP) ให้เป็น PNG/JPEG DataURL ที่เสถียรสำหรับ pdf-lib
-         */
         function normalizeImage(file) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1129,7 +1192,6 @@
                         const ctx = canvas.getContext('2d');
                         ctx.drawImage(img, 0, 0);
                         
-                        // คงความโปร่งใสหากเป็น PNG นอกนั้นใช้ JPEG คุณภาพสูงเพื่อประหยัดขนาดไฟล์
                         const isPng = file.type === 'image/png';
                         const outMime = isPng ? 'image/png' : 'image/jpeg';
                         const dataUrl = canvas.toDataURL(outMime, 0.92);
@@ -1202,14 +1264,12 @@
                             style="transform: rotate(${page.rotation}deg);"
                             class="max-w-full max-h-full object-contain shadow-sm rounded transition-transform duration-200 pointer-events-none">
                         
-                        <!-- Hover Zoom Icon -->
                         <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/15 transition-colors flex items-center justify-center">
                             <span class="opacity-0 group-hover:opacity-100 bg-white/90 dark:bg-slate-800/90 text-slate-800 dark:text-white px-2.5 py-1.5 rounded-lg text-xs font-medium shadow-md transition-opacity flex items-center gap-1.5">
                                 <i class="fa-solid fa-magnifying-glass-plus text-brand-500"></i> ดูขยาย
                             </span>
                         </div>
 
-                        <!-- File Type Badge -->
                         <span class="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider shadow-2xs ${
                             source.isBlank
                             ? 'bg-slate-500/90 text-white'
@@ -1219,8 +1279,11 @@
                         </span>
                     </div>
 
-                    <!-- Dedicated Quick Action Bar (แยกแถบปุ่มเครื่องมือไม่ให้เบียดและล้นขอบ) -->
-                    <div class="grid grid-cols-4 gap-1 px-2 py-1.5 bg-slate-50/70 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/60" onclick="event.stopPropagation()">
+                    <!-- Dedicated Quick Action Bar (5 ปุ่มเครื่องมือเรียงสวยไม่เบียด) -->
+                    <div class="grid grid-cols-5 gap-1 px-2 py-1.5 bg-slate-50/70 dark:bg-slate-800/80 border-t border-slate-100 dark:border-slate-700/60" onclick="event.stopPropagation()">
+                        <button onclick="openSignModal('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-emerald-50 dark:hover:bg-emerald-900/40 text-slate-600 hover:text-emerald-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="เซ็นชื่อบนเอกสาร (E-Signature)">
+                            <i class="fa-solid fa-signature text-xs"></i>
+                        </button>
                         <button onclick="openOcrModal('${page.id}')" class="h-8 rounded-lg bg-white dark:bg-slate-700/80 hover:bg-indigo-50 dark:hover:bg-indigo-900/40 text-slate-600 hover:text-indigo-600 dark:text-slate-300 border border-slate-200/70 dark:border-slate-600/60 flex items-center justify-center transition active:scale-95" title="ดึงข้อความ (OCR ไทย/อังกฤษ)">
                             <i class="fa-solid fa-font text-xs"></i>
                         </button>
@@ -1367,13 +1430,9 @@
         // 2.5 ฟีเจอร์เสริม: แทรกหน้าว่าง, ครอป & สแกนเอกสาร, ลายน้ำ
         // ==========================================
 
-        /**
-         * แทรกหน้ากระดาษเปล่าขนาด A4 เข้าสู่เอกสาร
-         */
         function insertBlankPage() {
             const fileId = 'blank_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
             
-            // สร้างภาพพื้นหลังสีขาวสำหรับแสดงตัวอย่างขนาด A4
             const canvas = document.createElement('canvas');
             canvas.width = 595;
             canvas.height = 842;
@@ -1404,9 +1463,6 @@
             showToast('เพิ่มหน้ากระดาษเปล่าเรียบร้อยแล้ว', 'success');
         }
 
-        /**
-         * เปิดหน้าต่างครอปและปรับโหมดสแกนเอกสาร (Scan Filter)
-         */
         async function openEditorModal(pageId) {
             const page = state.pages.find(p => p.id === pageId);
             if (!page) return;
@@ -1419,7 +1475,6 @@
                 if (source.type === 'image') {
                     highResUrl = source.dataUrl;
                 } else if (source.type === 'pdf') {
-                    // เรนเดอร์หน้า PDF ที่ความละเอียดสูง (Scale 2.5) เพื่อให้ครอปแล้วคมชัด
                     const loadingTask = pdfjsLib.getDocument({ data: source.buffer.slice(0) });
                     const pdfDoc = await loadingTask.promise;
                     const pdfPage = await pdfDoc.getPage(page.pageIndex + 1);
@@ -1431,7 +1486,6 @@
                     highResUrl = canvas.toDataURL('image/jpeg', 0.95);
                 }
 
-                // หากมีการหมุนหน้าไว้ก่อนหน้า ให้หมุนภาพให้ตรงก่อนเข้า Cropper
                 if (page.rotation !== 0) {
                     highResUrl = await rotateDataUrl(highResUrl, page.rotation);
                 }
@@ -1472,7 +1526,6 @@
             state.editorFilter = filterType;
             updateEditorFilterButtons();
 
-            // แสดงพรีวิวฟิลเตอร์บน Cropper Canvas
             const cropperWrap = document.querySelector('.cropper-container');
             if (cropperWrap) {
                 if (filterType === 'bw') {
@@ -1513,9 +1566,6 @@
             state.editingPageId = null;
         }
 
-        /**
-         * บันทึกผลลัพธ์จากการครอปและโหมดสแกนเอกสารกลับไปยังหน้าเอกสาร
-         */
         function applyEditorChanges() {
             if (!state.cropperInstance || !state.editingPageId) return;
             const page = state.pages.find(p => p.id === state.editingPageId);
@@ -1527,7 +1577,6 @@
                 fillColor: '#ffffff'
             });
 
-            // ประมวลผลฟิลเตอร์สแกนเอกสารลงบน Canvas จริง
             const finalCanvas = document.createElement('canvas');
             finalCanvas.width = croppedCanvas.width;
             finalCanvas.height = croppedCanvas.height;
@@ -1552,7 +1601,7 @@
 
             page.fileId = newFileId;
             page.pageIndex = 0;
-            page.rotation = 0; // รีเซ็ตมุมหมุนเพราะถูกอบรวมในภาพแล้ว
+            page.rotation = 0;
             page.thumbUrl = editedDataUrl;
 
             cleanupUnusedSourceFiles();
@@ -1579,9 +1628,6 @@
             });
         }
 
-        /**
-         * ระบบจัดการลายน้ำ (Watermark Modal & Canvas Overlay Generator)
-         */
         function openWatermarkModal() {
             document.getElementById('wm-enabled').checked = state.watermark.enabled;
             document.getElementById('wm-text').value = state.watermark.text;
@@ -1626,11 +1672,8 @@
             closeWatermarkModal();
         }
 
-        /**
-         * สร้างภาพ PNG โปร่งใสสำหรับลายน้ำ (รองรับสระและวรรณยุกต์ภาษาไทยสมบูรณ์ 100%)
-         */
         function createWatermarkImage(pageWidth, pageHeight) {
-            const scale = 2; // ความคมชัดสูง
+            const scale = 2;
             const canvas = document.createElement('canvas');
             canvas.width = Math.max(400, Math.round(pageWidth * scale));
             canvas.height = Math.max(400, Math.round(pageHeight * scale));
@@ -1680,7 +1723,6 @@
             const rawInput = document.getElementById('export-filename-input').value.trim();
             const timestamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-');
             if (rawInput) {
-                // ลบนามสกุลซ้ำซ้อนหากผู้ใช้พิมพ์ .pdf หรือ .zip มาด้วย
                 const cleanName = rawInput.replace(/\.(pdf|jpg|jpeg|png|zip)$/i, '');
                 return `${cleanName}.${ext}`;
             }
@@ -1705,7 +1747,6 @@
                 const mergedPdf = await PDFDocument.create();
                 const pageSizeMode = document.getElementById('page-size-select').value;
                 
-                // แคช PDFDocument ต้นฉบับที่โหลดแล้ว เพื่อความรวดเร็วหากมีหลายหน้าจากไฟล์เดียวกัน
                 const loadedPdfDocs = {};
                 const loadedPdfJsDocs = {};
 
@@ -1716,7 +1757,6 @@
 
                     if (source.type === 'pdf') {
                         if (compressionMode === 'original') {
-                            // โหมดต้นฉบับ: คัดลอก Vector & Text เดิม 100%
                             if (!loadedPdfDocs[pageItem.fileId]) {
                                 loadedPdfDocs[pageItem.fileId] = await PDFDocument.load(source.buffer);
                             }
@@ -1727,7 +1767,6 @@
                             copiedPage.setRotation(degrees((existingRotation + pageItem.rotation) % 360));
                             mergedPdf.addPage(copiedPage);
                         } else {
-                            // โหมดบีบอัดลดขนาดไฟล์: แปลงหน้า PDF เป็นภาพบีบอัดตามระดับที่เลือก
                             if (!loadedPdfJsDocs[pageItem.fileId]) {
                                 loadedPdfJsDocs[pageItem.fileId] = await pdfjsLib.getDocument({ data: source.buffer.slice(0) }).promise;
                             }
@@ -1746,7 +1785,6 @@
                             const imgBytes = await fetch(compressedUrl).then(r => r.arrayBuffer());
                             const embeddedImg = await mergedPdf.embedJpg(imgBytes);
                             
-                            // คงขนาดหน้ากระดาษเดิมไว้
                             const origViewport = pdfJsPage.getViewport({ scale: 1, rotation: pageItem.rotation });
                             const pdfPage = mergedPdf.addPage([origViewport.width, origViewport.height]);
                             pdfPage.drawImage(embeddedImg, { x: 0, y: 0, width: origViewport.width, height: origViewport.height });
@@ -1755,7 +1793,6 @@
                         let finalImgDataUrl = source.dataUrl;
                         let finalMime = source.mimeType;
 
-                        // หากเปิดโหมดบีบอัดไฟล์ ให้ย่อขนาดและลดคุณภาพ JPEG ลง
                         if (compressionMode !== 'original' && !source.isBlank) {
                             finalImgDataUrl = await compressImageDataUrl(source.dataUrl, compressionMode);
                             finalMime = 'image/jpeg';
@@ -1795,7 +1832,6 @@
                         }
                     }
 
-                    // ประทับลายน้ำ (Watermark) ลงบนหน้าที่เพิ่งเพิ่ม หากเปิดใช้งานไว้
                     if (state.watermark.enabled) {
                         const currentPdfPage = mergedPdf.getPage(mergedPdf.getPageCount() - 1);
                         const { width: pW, height: pH } = currentPdfPage.getSize();
@@ -1837,9 +1873,6 @@
             }
         }
 
-        /**
-         * บีบอัดขนาดรูปภาพตามโหมดที่เลือก (medium / low)
-         */
         function compressImageDataUrl(dataUrl, mode) {
             return new Promise((resolve) => {
                 const img = new Image();
@@ -1866,9 +1899,6 @@
             });
         }
 
-        /**
-         * ส่งออกหน้าเอกสารเป็นไฟล์รูปภาพ JPG (1 หน้า = โหลด JPG ทันที, หลายหน้า = รวมเป็น ZIP)
-         */
         async function exportAsImages() {
             const selected = state.pages.filter(p => p.selected);
             const targetPages = selected.length > 0 ? selected : state.pages;
@@ -1902,7 +1932,6 @@
                         pageDataUrl = await rotateDataUrl(pageDataUrl, pageItem.rotation);
                     }
 
-                    // หากเปิดลายน้ำไว้ ให้วาดลายน้ำทับลงบนรูปภาพด้วย
                     if (state.watermark.enabled) {
                         pageDataUrl = await applyWatermarkToImageUrl(pageDataUrl);
                     }
@@ -1972,15 +2001,11 @@
             });
         }
 
-        /**
-         * ฟังก์ชันช่วยวาดรูปภาพลงกึ่งกลางหน้า PDF พร้อมคำนวณจุดหมุนให้ถูกต้องทุกมุม (0, 90, 180, 270)
-         */
         function drawRotatedImageCentered(pdfPage, image, centerX, centerY, width, height, rotationDeg) {
             const { degrees } = PDFLib;
             let x = centerX - width / 2;
             let y = centerY - height / 2;
 
-            // ชดเชยพิกัดจุดหมุนของ pdf-lib ซึ่งหมุนรอบมุมล่างซ้าย (x, y)
             if (rotationDeg === 90) {
                 x = centerX + height / 2;
                 y = centerY - width / 2;
@@ -1992,8 +2017,6 @@
                 y = centerY + width / 2;
             }
 
-            // หมายเหตุ: ในระบบพิกัด PDF (แกน Y ชี้ขึ้น) การหมุนทวนเข็มนาฬิกาคือค่าบวก 
-            // จึงใช้ -rotationDeg เพื่อให้ตรงกับการหมุนตามเข็มนาฬิกาใน CSS
             pdfPage.drawImage(image, {
                 x: x,
                 y: y,
@@ -2021,6 +2044,10 @@
             img.style.transform = `rotate(${page.rotation}deg)`;
 
             document.getElementById('preview-rotate-btn').onclick = () => rotatePage(pageId);
+            document.getElementById('preview-sign-btn').onclick = () => {
+                closePreviewModal();
+                openSignModal(pageId);
+            };
             document.getElementById('preview-ocr-btn').onclick = () => {
                 closePreviewModal();
                 openOcrModal(pageId);
@@ -2104,7 +2131,7 @@
             }, 3200);
         }
 
-        // Theme Toggle (Light / Dark Mode)
+        // Theme Toggle
         const themeToggleBtn = document.getElementById('theme-toggle');
         themeToggleBtn.addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
@@ -2112,12 +2139,11 @@
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
         });
 
-        // โหลดธีมเริ่มต้นตามการตั้งค่าเครื่องหรือที่บันทึกไว้
         if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
         }
 
-        // ปิด Modal ด้วยปุ่ม Escape
+        // Close Modals on Escape
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 closePreviewModal();
@@ -2126,11 +2152,12 @@
                 closeWatermarkModal();
                 closeQrModal();
                 closeOcrModal();
+                closeSignModal();
             }
         });
 
         // ==========================================
-        // 5. ระบบสร้าง QR Code (Generate PNG & Add to Workspace)
+        // 5. ระบบสร้าง QR Code
         // ==========================================
 
         function openQrModal() {
@@ -2171,9 +2198,6 @@
             }
         }
 
-        /**
-         * สร้างภาพ QR Code ความละเอียดสูงพร้อมขอบขาวและคำอธิบาย (ถ้ามี)
-         */
         function renderFinalQrDataUrl() {
             const text = document.getElementById('qr-text-input').value.trim();
             if (!text) {
@@ -2261,7 +2285,7 @@
         }
 
         // ==========================================
-        // 6. ระบบดึงข้อความ OCR ภาษาไทย + อังกฤษ (Tesseract.js)
+        // 6. ระบบดึงข้อความ OCR ภาษาไทย + อังกฤษ
         // ==========================================
 
         async function openOcrModal(pageId) {
@@ -2311,7 +2335,6 @@
             statusText.textContent = 'กำลังเตรียมภาพความละเอียดสูงสำหรับอ่านข้อความ...';
 
             try {
-                // เตรียมภาพความละเอียดสูงเพื่อให้ OCR อ่านภาษาไทยได้แม่นยำที่สุด
                 let highResUrl = page.thumbUrl;
                 if (source.type === 'image') {
                     highResUrl = source.dataUrl;
@@ -2347,7 +2370,6 @@
                 const { data: { text } } = await worker.recognize(highResUrl);
                 await worker.terminate();
 
-                // จัดระเบียบช่องว่างภาษาไทยเล็กน้อย
                 const cleanedText = text.trim();
                 textarea.value = cleanedText || '(ไม่พบข้อความที่สามารถอ่านได้ในหน้านี้ ลองปรับภาพให้สว่างขึ้นด้วยโหมดสแกนขาว-ดำแล้วลองอีกครั้ง)';
                 updateOcrCharCount();
@@ -2402,12 +2424,382 @@
             showToast('ดาวน์โหลดไฟล์ .TXT สำเร็จ!', 'success');
         }
 
+        // ==========================================
+        // 7. ระบบเซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร (E-Signature)
+        // ==========================================
+
+        let sigInkColor = '#1d4ed8';
+        let isSigDrawing = false;
+        let hasSigDrawn = false;
+        let currentSigDataUrl = null;
+        let sigPosPct = { x: 50, y: 75 };
+        let sigWidthPct = 26;
+
+        const sigCanvas = document.getElementById('sig-pad-canvas');
+        const sigCtx = sigCanvas.getContext('2d');
+        sigCtx.lineCap = 'round';
+        sigCtx.lineJoin = 'round';
+        sigCtx.lineWidth = 3.2;
+
+        function getSigCanvasCoords(e) {
+            const rect = sigCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+                y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+            };
+        }
+
+        function startSigDraw(e) {
+            isSigDrawing = true;
+            hasSigDrawn = true;
+            const pos = getSigCanvasCoords(e);
+            sigCtx.strokeStyle = sigInkColor;
+            sigCtx.beginPath();
+            sigCtx.moveTo(pos.x, pos.y);
+        }
+
+        function moveSigDraw(e) {
+            if (!isSigDrawing) return;
+            e.preventDefault();
+            const pos = getSigCanvasCoords(e);
+            sigCtx.lineTo(pos.x, pos.y);
+            sigCtx.stroke();
+        }
+
+        function endSigDraw() {
+            if (!isSigDrawing) return;
+            isSigDrawing = false;
+            if (hasSigDrawn) {
+                const croppedSig = trimTransparentCanvas(sigCanvas);
+                if (croppedSig) {
+                    setActiveSignatureOverlay(croppedSig);
+                }
+            }
+        }
+
+        sigCanvas.addEventListener('mousedown', startSigDraw);
+        sigCanvas.addEventListener('mousemove', moveSigDraw);
+        window.addEventListener('mouseup', endSigDraw);
+
+        sigCanvas.addEventListener('touchstart', startSigDraw, { passive: false });
+        sigCanvas.addEventListener('touchmove', moveSigDraw, { passive: false });
+        window.addEventListener('touchend', endSigDraw);
+
+        function setSigInkColor(hex) {
+            sigInkColor = hex;
+            document.querySelectorAll('.sig-color-dot').forEach(dot => {
+                if (dot.dataset.color === hex) {
+                    dot.classList.add('ring-2', 'ring-offset-1', 'ring-brand-500');
+                } else {
+                    dot.classList.remove('ring-2', 'ring-offset-1', 'ring-brand-500');
+                }
+            });
+        }
+
+        function clearSignaturePad() {
+            sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
+            hasSigDrawn = false;
+            currentSigDataUrl = null;
+            document.getElementById('sign-overlay-box').classList.add('hidden');
+        }
+
+        function switchSigTab(tab) {
+            const drawPanel = document.getElementById('sig-panel-draw');
+            const uploadPanel = document.getElementById('sig-panel-upload');
+            const tabDrawBtn = document.getElementById('sig-tab-draw');
+            const tabUploadBtn = document.getElementById('sig-tab-upload');
+
+            if (tab === 'draw') {
+                drawPanel.classList.remove('hidden');
+                uploadPanel.classList.add('hidden');
+                tabDrawBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-2xs transition';
+                tabUploadBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+            } else {
+                drawPanel.classList.add('hidden');
+                uploadPanel.classList.remove('hidden');
+                tabUploadBtn.className = 'py-2 rounded-lg bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-2xs transition';
+                tabDrawBtn.className = 'py-2 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition';
+            }
+        }
+
+        function trimTransparentCanvas(canvas) {
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const imgData = ctx.getImageData(0, 0, w, h).data;
+            let minX = w, minY = h, maxX = 0, maxY = 0;
+            let found = false;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    const alpha = imgData[(y * w + x) * 4 + 3];
+                    if (alpha > 10) {
+                        found = true;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+            if (!found) return null;
+
+            const pad = 10;
+            minX = Math.max(0, minX - pad);
+            minY = Math.max(0, minY - pad);
+            maxX = Math.min(w, maxX + pad);
+            maxY = Math.min(h, maxY + pad);
+
+            const trimmed = document.createElement('canvas');
+            trimmed.width = maxX - minX;
+            trimmed.height = maxY - minY;
+            trimmed.getContext('2d').drawImage(canvas, minX, minY, trimmed.width, trimmed.height, 0, 0, trimmed.width, trimmed.height);
+            return trimmed.toDataURL('image/png');
+        }
+
+        function handleSigImageUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0);
+
+                    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                    const data = imgData.data;
+                    for (let i = 0; i < data.length; i += 4) {
+                        const r = data[i], g = data[i + 1], b = data[i + 2];
+                        if (r > 215 && g > 215 && b > 215) {
+                            data[i + 3] = 0;
+                        }
+                    }
+                    ctx.putImageData(imgData, 0, 0);
+                    const trimmed = trimTransparentCanvas(canvas) || canvas.toDataURL('image/png');
+                    setActiveSignatureOverlay(trimmed);
+                    showToast('อัปโหลดและตัดพื้นหลังลายเซ็นเรียบร้อย', 'success');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            e.target.value = '';
+        }
+
+        function setActiveSignatureOverlay(dataUrl) {
+            currentSigDataUrl = dataUrl;
+            const box = document.getElementById('sign-overlay-box');
+            const img = document.getElementById('sign-overlay-img');
+            img.src = dataUrl;
+            box.classList.remove('hidden');
+            updateSigOverlaySize(document.getElementById('sig-size-slider').value);
+            toggleSigDatePreview();
+        }
+
+        function applySavedSignature() {
+            if (state.savedSignatureUrl) {
+                setActiveSignatureOverlay(state.savedSignatureUrl);
+                showToast('นำลายเซ็นเดิมมาวางแล้ว สามารถลากย้ายตำแหน่งได้ทันที', 'info');
+            }
+        }
+
+        function updateSigOverlaySize(pct) {
+            sigWidthPct = parseInt(pct, 10);
+            document.getElementById('sig-size-val').textContent = sigWidthPct + '%';
+            const stage = document.getElementById('sign-doc-stage');
+            const box = document.getElementById('sign-overlay-box');
+            if (stage && box) {
+                box.style.width = `${(stage.clientWidth * sigWidthPct) / 100}px`;
+            }
+        }
+
+        function getThaiDateString() {
+            const now = new Date();
+            const day = now.getDate();
+            const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+            const year = now.getFullYear() + 543;
+            return `${day} ${months[now.getMonth()]} ${year}`;
+        }
+
+        function toggleSigDatePreview() {
+            const checked = document.getElementById('sig-include-date').checked;
+            const dateEl = document.getElementById('sign-overlay-date');
+            if (checked) {
+                dateEl.textContent = `(${getThaiDateString()})`;
+                dateEl.classList.remove('hidden');
+            } else {
+                dateEl.classList.add('hidden');
+            }
+        }
+
+        const signOverlayBox = document.getElementById('sign-overlay-box');
+        const signDocStage = document.getElementById('sign-doc-stage');
+        let isDraggingSigBox = false;
+
+        signOverlayBox.addEventListener('mousedown', () => { isDraggingSigBox = true; });
+        signOverlayBox.addEventListener('touchstart', (e) => { isDraggingSigBox = true; e.preventDefault(); }, { passive: false });
+
+        function handleSigBoxDrag(e) {
+            if (!isDraggingSigBox) return;
+            const rect = signDocStage.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+            let pctX = ((clientX - rect.left) / rect.width) * 100;
+            let pctY = ((clientY - rect.top) / rect.height) * 100;
+            pctX = Math.max(5, Math.min(95, pctX));
+            pctY = Math.max(5, Math.min(95, pctY));
+
+            sigPosPct = { x: pctX, y: pctY };
+            signOverlayBox.style.left = `${pctX}%`;
+            signOverlayBox.style.top = `${pctY}%`;
+        }
+
+        window.addEventListener('mousemove', handleSigBoxDrag);
+        window.addEventListener('touchmove', handleSigBoxDrag, { passive: false });
+        window.addEventListener('mouseup', () => { isDraggingSigBox = false; });
+        window.addEventListener('touchend', () => { isDraggingSigBox = false; });
+
+        async function openSignModal(pageId) {
+            const page = state.pages.find(p => p.id === pageId);
+            if (!page) return;
+            const source = state.sourceFiles[page.fileId];
+
+            showLoading('กำลังเตรียมหน้าเอกสาร...', 'กำลังโหลดหน้าเอกสารสำหรับลงนาม');
+
+            try {
+                let highResUrl = page.thumbUrl;
+                if (source.type === 'image') {
+                    highResUrl = source.dataUrl;
+                } else if (source.type === 'pdf') {
+                    const loadingTask = pdfjsLib.getDocument({ data: source.buffer.slice(0) });
+                    const pdfDoc = await loadingTask.promise;
+                    const pdfPage = await pdfDoc.getPage(page.pageIndex + 1);
+                    const viewport = pdfPage.getViewport({ scale: 2.2 });
+                    const canvas = document.createElement('canvas');
+                    canvas.width = viewport.width;
+                    canvas.height = viewport.height;
+                    await pdfPage.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                    highResUrl = canvas.toDataURL('image/jpeg', 0.95);
+                }
+
+                if (page.rotation !== 0) {
+                    highResUrl = await rotateDataUrl(highResUrl, page.rotation);
+                }
+
+                state.signingPageId = pageId;
+                state.signingHighResUrl = highResUrl;
+
+                document.getElementById('sig-today-text').textContent = getThaiDateString();
+                const savedBox = document.getElementById('sig-saved-box');
+                if (state.savedSignatureUrl) {
+                    savedBox.classList.remove('hidden');
+                } else {
+                    savedBox.classList.add('hidden');
+                }
+
+                const docImg = document.getElementById('sign-doc-img');
+                docImg.src = highResUrl;
+
+                const modal = document.getElementById('sign-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+
+                docImg.onload = () => {
+                    if (currentSigDataUrl) {
+                        updateSigOverlaySize(document.getElementById('sig-size-slider').value);
+                    }
+                };
+            } catch (err) {
+                console.error(err);
+                showToast('ไม่สามารถเปิดหน้าต่างเซ็นชื่อได้', 'error');
+            } finally {
+                hideLoading();
+            }
+        }
+
+        function closeSignModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const modal = document.getElementById('sign-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.signingPageId = null;
+        }
+
+        function applySignatureToPage() {
+            if (!state.signingPageId || !currentSigDataUrl) {
+                showToast('กรุณาวาดหรืออัปโหลดลายเซ็นก่อนกดบันทึก', 'error');
+                return;
+            }
+
+            const page = state.pages.find(p => p.id === state.signingPageId);
+            if (!page) return;
+
+            state.savedSignatureUrl = currentSigDataUrl;
+            const includeDate = document.getElementById('sig-include-date').checked;
+
+            const docImg = new Image();
+            docImg.onload = () => {
+                const sigImg = new Image();
+                sigImg.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = docImg.width;
+                    canvas.height = docImg.height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(docImg, 0, 0);
+
+                    const drawW = (canvas.width * sigWidthPct) / 100;
+                    const drawH = drawW * (sigImg.height / sigImg.width);
+                    const centerX = (canvas.width * sigPosPct.x) / 100;
+                    const centerY = (canvas.height * sigPosPct.y) / 100;
+
+                    ctx.drawImage(sigImg, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+
+                    if (includeDate) {
+                        const fontSize = Math.max(16, Math.round(drawW * 0.11));
+                        ctx.font = `bold ${fontSize}px Prompt, sans-serif`;
+                        ctx.fillStyle = '#1e293b';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'top';
+                        ctx.fillText(`(${getThaiDateString()})`, centerX, centerY + drawH / 2 + 4);
+                    }
+
+                    const signedDataUrl = canvas.toDataURL('image/jpeg', 0.93);
+                    const newFileId = 'signed_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+
+                    state.sourceFiles[newFileId] = {
+                        name: page.label + ' (ลงนามแล้ว)',
+                        type: 'image',
+                        dataUrl: signedDataUrl,
+                        mimeType: 'image/jpeg'
+                    };
+
+                    page.fileId = newFileId;
+                    page.pageIndex = 0;
+                    page.rotation = 0;
+                    page.thumbUrl = signedDataUrl;
+
+                    cleanupUnusedSourceFiles();
+                    closeSignModal();
+                    renderWorkspace();
+                    showToast('ประทับลายเซ็นลงบนเอกสารเรียบร้อย!', 'success');
+                };
+                sigImg.src = currentSigDataUrl;
+            };
+            docImg.src = state.signingHighResUrl;
+        }
+
         // Hero Rotating Slot Text Animation
         const heroSlotWords = [
             'Ctrl + V วางภาพทันที',
+            'เซ็นชื่ออิเล็กทรอนิกส์บนเอกสาร',
             'ดึงข้อความ OCR ไทย/อังกฤษ',
-            'ครอปสแกน & ลายน้ำไทย',
-            'บีบอัดไฟล์เล็กส่งง่าย'
+            'ครอปสแกน & ลายน้ำไทย'
         ];
         let heroSlotIdx = 0;
         setInterval(() => {
